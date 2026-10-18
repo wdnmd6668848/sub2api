@@ -90,9 +90,7 @@ git diff --name-status v0.2.13..v0.2.17 -- backend/migrations
 - 候选分支：`upgrade/v0.2.17-custom`。
 - 候选代码基线：`b05006826589980dfdf050f8d7fbd235fd164a00`。
 - 候选标签：`candidate-v0.2.17-20261019` → `22e6b7a9738618587e0ad25f4e79aa786ef991a9`（这是完成前端验证和严格审计的候选；之后只追加文档更新）。
-- 后续如更新候选，以 `git -C .studio-work/upgrade-v0.2.17 rev-parse HEAD` 为准。
-
-- 候选实际 HEAD：以 `git -C .studio-work/upgrade-v0.2.17 rev-parse HEAD` 为准。
+- 分支 HEAD 可能包含后续文档提交；使用测试过的候选代码时以该 tag 为准。
 - 官方基础：`060d0160417782cd962a0c7f460f6cd4565d4916`。
 - 前端类型检查、i18n 测试、生产构建通过。
 - 前端设置相关测试 61/61 通过。
