@@ -88,7 +88,8 @@ git diff --name-status v0.2.13..v0.2.17 -- backend/migrations
 候选目录：`.studio-work/upgrade-v0.2.17`
 
 - 候选分支：`upgrade/v0.2.17-custom`。
-- 候选代码基线：`b05006826589980dfdf050f8d7fbd235fd164a00`；后续提交只修改文档、manifest、审计脚本和忽略规则。
+- 候选代码基线：`b05006826589980dfdf050f8d7fbd235fd164a00`。
+- 已准备候选 HEAD：`5c5cb66a7100b90b46ace4faacdba611557f1c70`；后续提交只修改文档、manifest、审计脚本和忽略规则。
 
 - 候选实际 HEAD：以 `git -C .studio-work/upgrade-v0.2.17 rev-parse HEAD` 为准。
 
