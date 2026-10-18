@@ -144,6 +144,10 @@ docs/*
 !docs/codex-credits.md
 !docs/legal/
 !docs/legal/*.md
+!docs/sub2api/
+!docs/sub2api/**
+!scripts/sub2api/
+!scripts/sub2api/**
 !docs/screenshots/
 docs/screenshots/*
 !docs/screenshots/mobile-account-actions-menu.png
