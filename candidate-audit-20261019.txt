@@ -4,6 +4,7 @@
 [OK] target tag resolves to expected commit: 060d0160417782cd962a0c7f460f6cd4565d4916
 [OK] annotated tag object matches: 6d6c4e701a463dcf83c261e8428e93423d6c0b3e
 [OK] candidate contains target commit
+[INFO] tracked working-tree changes present; candidate must be committed and recorded before production switch
 
 == Manifest ==
 [INFO] required behavior entries: 17
