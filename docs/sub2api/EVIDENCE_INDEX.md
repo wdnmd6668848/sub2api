@@ -53,6 +53,7 @@
 - `DEPLOYMENT_AND_ROLLBACK.md`：部署与回滚边界。
 - `UPGRADE_READINESS_20261019.md`：当前 ready / blocked 状态。
 - `TAKEOVER_DRILL.md`：陌生 Agent 的只读接管演练。
+- `CANDIDATE_VERIFICATION_20261019.md`：v0.2.17 候选的已通过测试与未完成门禁。
 - `SECRET_SAFE_ENV_HANDLING.md`：Compose/`.env` 的脱敏与键集合审计。
 
 这些文件的副本在 skill 的 `references/`，脚本副本在 `scripts/`；`check-package-sync.sh` 比较项目权威文件与 skill 副本。项目根的 `AGENTS.md` 仍规定任何升级前必须读取四份核心文件。

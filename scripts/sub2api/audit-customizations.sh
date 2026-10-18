@@ -77,7 +77,7 @@ for rel in "${source_paths[@]}"; do
 done
 
 section "Evidence documents"
-for rel in docs/sub2api/EVIDENCE_INDEX.md docs/sub2api/CUSTOMIZATION_AUDIT_20261019.md docs/sub2api/CANDIDATE_REPLAY_RUNBOOK.md docs/sub2api/UPGRADE_WORKFLOW.md docs/sub2api/CUSTOMIZATIONS.md docs/sub2api/REPLAY_LEDGER_v0.2.17.md docs/sub2api/DEPLOYMENT_AND_ROLLBACK.md docs/sub2api/TAKEOVER_DRILL.md; do
+for rel in docs/sub2api/EVIDENCE_INDEX.md docs/sub2api/CUSTOMIZATION_AUDIT_20261019.md docs/sub2api/CANDIDATE_REPLAY_RUNBOOK.md docs/sub2api/UPGRADE_WORKFLOW.md docs/sub2api/CUSTOMIZATIONS.md docs/sub2api/REPLAY_LEDGER_v0.2.17.md docs/sub2api/DEPLOYMENT_AND_ROLLBACK.md docs/sub2api/TAKEOVER_DRILL.md docs/sub2api/CANDIDATE_VERIFICATION_20261019.md; do
   if [[ -e "$SOURCE_ROOT/$rel" ]]; then ok "evidence document present: $rel"; else fail "evidence document missing: $rel"; fi
 done
 
