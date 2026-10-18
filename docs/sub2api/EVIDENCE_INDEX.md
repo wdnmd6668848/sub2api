@@ -89,7 +89,7 @@ git diff --name-status v0.2.13..v0.2.17 -- backend/migrations
 
 - 候选分支：`upgrade/v0.2.17-custom`。
 - 候选代码基线：`b05006826589980dfdf050f8d7fbd235fd164a00`。
-- 候选 HEAD：`fdc37bfd3160cc5080767b52e438dac4020b31aa`。
+- 候选 HEAD：`22d30dcd9`。
 
 - 候选实际 HEAD：以 `git -C .studio-work/upgrade-v0.2.17 rev-parse HEAD` 为准。
 
