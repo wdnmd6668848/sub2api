@@ -103,7 +103,7 @@ git diff --name-status v0.2.13..v0.2.17 -- backend/migrations
 
 ## 候选版本锚点
 
-- 测试标签的创建时间与对应提交：见 `git log -1 --format=%ad --date=iso-strict candidate-v0.2.17-20261019`。
+- 测试标签创建时间可用 `git log -1 --format=%ad --date=iso-strict candidate-v0.2.17-20261019` 复核。
 
 - 测试标签：`candidate-v0.2.17-20261019`。
 - 测试标签提交：`d9878865d382e63fa441435b4781ac3aeb9a7e35`。
