@@ -68,6 +68,12 @@
 
 在本机 `$HOME\.ssh`（Windows 为 `C:\Users\<你>\.ssh`）配置服务器对应的私钥，或用已授权的终端会话保持登录；建议先在本地终端成功执行一次不带写操作的 `ssh ubuntu@43.128.2.235 hostname`。后续 Agent 使用现有 identity 即可，不需要在聊天中提供密码。
 
+## 本地候选进展
+
+已在独立 worktree `.studio-work/upgrade-v0.2.17` 建立并提交 `upgrade/v0.2.17-custom` 候选。前端 `vue-tsc`、i18n 完整性、生产构建和相关设置测试 61/61 均通过；严格静态审计也通过。候选详细证据见 `CANDIDATE_VERIFICATION_20261019.md`。
+
+仍未运行 Go 测试/编译和 Docker 构建，也未做真实工作台功能测试。生产切换仍未发生。
+
 ## 阻断项
 
 1. 未建立经过主机身份确认的服务器 SSH 会话。
