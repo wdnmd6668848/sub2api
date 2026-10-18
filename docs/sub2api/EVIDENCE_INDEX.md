@@ -98,7 +98,7 @@ git diff --name-status v0.2.13..v0.2.17 -- backend/migrations
 - 前端设置相关测试 61/61 通过。
 - 严格静态候选审计通过。
 - 尚未通过：Go 测试/编译、Docker 镜像构建、真实工作台功能测试、生产主机基线与切换。
-- 严格审计报告：`candidate-audit-20261019.txt`，6837 bytes，SHA-256 `575148AA78D0B203AFFD75B72EAF03E6C379EC097ACAD0B914C147B2404852F9`。
+- 严格审计报告：`candidate-audit-20261019.txt`，6948 bytes，SHA-256 `37BFD20C49C1B012A2B17D983E2B2F1ED0CEF116C85385D2D019D1094E96F8CD`。
 
 详情：`CANDIDATE_VERIFICATION_20261019.md`。
 
