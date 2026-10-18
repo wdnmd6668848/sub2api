@@ -8,7 +8,7 @@
 
 基础官方提交：`060d0160417782cd962a0c7f460f6cd4565d4916`
 
-实际候选 HEAD：以 `git -C .studio-work/upgrade-v0.2.17 rev-parse HEAD` 为准。
+候选 HEAD：`862c51b374b82721cf50312329779b4aa7d431d6`。
 
 当前候选代码提交：`b05006826589980dfdf050f8d7fbd235fd164a00`（代码；后续提交只改文档/门禁）
 
