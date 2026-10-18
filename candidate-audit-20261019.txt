@@ -1,0 +1,127 @@
+
+== Repository and target ==
+[OK] git worktree: C:\Users\yzk\Documents\搭建中转站\.studio-work\upgrade-v0.2.17
+[OK] target tag resolves to expected commit: 060d0160417782cd962a0c7f460f6cd4565d4916
+[OK] annotated tag object matches: 6d6c4e701a463dcf83c261e8428e93423d6c0b3e
+[OK] candidate contains target commit
+
+== Manifest ==
+[INFO] required behavior entries: 17
+[INFO] source paths to inspect: 63
+[OK] manifest behavior declared: image-studio
+[OK] manifest behavior declared: image-reference-single
+[OK] manifest behavior declared: image-model-priority
+[OK] manifest behavior declared: image-presets
+[OK] manifest behavior declared: image-history
+[OK] manifest behavior declared: image-canvas
+[OK] manifest behavior declared: video-studio
+[OK] manifest behavior declared: video-pricing-ui
+[OK] manifest behavior declared: video-quick-key
+[OK] manifest behavior declared: video-blob-download
+[OK] manifest behavior declared: video-result-cache
+[OK] manifest behavior declared: strict-image-group
+[OK] manifest behavior declared: video-group-bypass
+[OK] manifest behavior declared: account-recovery-schedulable
+[OK] manifest behavior declared: i18n-modules
+[OK] manifest behavior declared: deployment-caddy
+[OK] manifest behavior declared: low-memory-build
+[OK] manifest required-entry count: 17
+[OK] source exists: frontend/src/views/user/ImageStudioView.vue
+[OK] source exists: frontend/src/router/index.ts
+[OK] source exists: frontend/src/components/layout/AppSidebar.vue
+[OK] source exists: frontend/src/views/user/ImageStudioView.vue
+[OK] source exists: backend/internal/service/image_studio_models.go
+[OK] source exists: backend/internal/service/gateway_image_model_priority.go
+[OK] source exists: backend/internal/service/openai_images_model_fallback.go
+[OK] source exists: backend/internal/handler/openai_images.go
+[OK] source exists: backend/internal/service/domain_constants.go
+[OK] source exists: frontend/src/views/admin/SettingsView.vue
+[OK] source exists: frontend/src/views/user/ImageStudioView.vue
+[OK] source exists: frontend/src/views/user/studioPresets.ts
+[OK] source exists: frontend/src/views/user/ImageStudioView.vue
+[OK] source exists: backend/internal/handler/image_history_handler.go
+[OK] source exists: backend/internal/handler/image_history_handler_test.go
+[OK] source exists: backend/internal/handler/user_handler.go
+[OK] source exists: backend/internal/server/routes/user.go
+[OK] source exists: frontend/src/views/user/ImageStudioView.vue
+[OK] source exists: frontend/src/api/user.ts
+[OK] source exists: frontend/src/views/user/ImageCanvasView.vue
+[OK] source exists: frontend/src/router/index.ts
+[OK] source exists: frontend/src/components/layout/AppSidebar.vue
+[OK] source exists: frontend/src/views/user/VideoStudioView.vue
+[OK] source exists: frontend/src/router/index.ts
+[OK] source exists: frontend/src/components/layout/AppSidebar.vue
+[OK] source exists: frontend/src/views/user/VideoStudioView.vue
+[OK] source exists: frontend/src/views/admin/GroupsView.vue
+[OK] source exists: frontend/src/i18n/locales/zh/admin/overview.ts
+[OK] source exists: frontend/src/i18n/locales/en/admin/overview.ts
+[OK] source exists: frontend/src/views/user/VideoStudioView.vue
+[OK] source exists: frontend/src/views/user/VideoStudioView.vue
+[OK] source exists: backend/internal/config/config.go
+[OK] source exists: backend/internal/service/video_result_cache.go
+[OK] source exists: backend/internal/service/grok_media.go
+[OK] source exists: backend/internal/service/image_generation_intent.go
+[OK] source exists: backend/internal/handler/grok_media.go
+[OK] source exists: backend/internal/repository/account_repo.go
+[OK] source exists: backend/internal/service/ratelimit_service.go
+[OK] source exists: frontend/src/i18n/locales/zh/imageStudio.ts
+[OK] source exists: frontend/src/i18n/locales/zh/videoStudio.ts
+[OK] source exists: frontend/src/i18n/locales/zh/imageCanvas.ts
+[OK] source exists: frontend/src/i18n/locales/en/imageStudio.ts
+[OK] source exists: frontend/src/i18n/locales/en/videoStudio.ts
+[OK] source exists: frontend/src/i18n/locales/en/imageCanvas.ts
+[OK] source exists: frontend/src/i18n/locales/zh/index.ts
+[OK] source exists: frontend/src/i18n/locales/en/index.ts
+[INFO] live environment evidence required: live /opt/sub2api/deploy/Caddyfile
+[OK] source exists: deploy/Caddyfile
+[OK] source exists: Dockerfile
+[OK] source exists: frontend/vite.config.ts
+[OK] source exists: backend/internal/handler/openai_images.go
+[OK] source exists: backend/internal/handler/openai_images_failover_test.go
+[OK] source exists: backend/internal/service/openai_images.go
+[OK] source exists: Dockerfile
+[OK] source exists: backend/internal/config/config.go
+[OK] source exists: frontend/src/views/admin/GroupsView.vue
+[OK] source exists: backend/migrations/242_drop_platform_check_constraints.sql
+[OK] source exists: backend/migrations/242_group_i18n.sql
+[OK] source exists: backend/migrations/243_gemini_cached_contents.sql
+[OK] source exists: backend/migrations/244_gemini_cached_contents_channel_usage.sql
+[OK] source exists: backend/migrations/245_gemini_cached_contents_mutation_lease.sql
+[INFO] live environment evidence required: live /opt/sub2api/deploy/Caddyfile
+[OK] source exists: deploy/Caddyfile
+
+== Evidence documents ==
+[OK] evidence document present: docs/sub2api/EVIDENCE_INDEX.md
+[OK] evidence document present: docs/sub2api/CUSTOMIZATION_AUDIT_20261019.md
+[OK] evidence document present: docs/sub2api/CANDIDATE_REPLAY_RUNBOOK.md
+[OK] evidence document present: docs/sub2api/UPGRADE_WORKFLOW.md
+[OK] evidence document present: docs/sub2api/CUSTOMIZATIONS.md
+[OK] evidence document present: docs/sub2api/REPLAY_LEDGER_v0.2.17.md
+[OK] evidence document present: docs/sub2api/DEPLOYMENT_AND_ROLLBACK.md
+[OK] evidence document present: docs/sub2api/TAKEOVER_DRILL.md
+[OK] evidence document present: docs/sub2api/CANDIDATE_VERIFICATION_20261019.md
+
+== Known behavior anchors ==
+[OK] strict image group gate
+[OK] video result cache limit
+[OK] image history retention
+[OK] media CSP
+[OK] account recovery schedulable
+[OK] image model priority admin UI
+[OK] image studio uses gateway model priority
+[OK] video gateway endpoint
+[OK] image studio route
+[OK] video studio route
+[OK] image canvas route
+[OK] image model default fallback
+
+== Target migrations ==
+[OK] target migration retained: backend/migrations/242_group_i18n.sql
+[OK] target migration retained: backend/migrations/242_drop_platform_check_constraints.sql
+[OK] target migration retained: backend/migrations/243_gemini_cached_contents.sql
+[OK] target migration retained: backend/migrations/244_gemini_cached_contents_channel_usage.sql
+[OK] target migration retained: backend/migrations/245_gemini_cached_contents_mutation_lease.sql
+
+== Result ==
+Audit failures: 0
+Static candidate audit passed. Runtime and production checks are still required.
