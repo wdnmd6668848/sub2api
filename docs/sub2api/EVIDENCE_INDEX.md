@@ -106,6 +106,11 @@ git diff --name-status v0.2.13..v0.2.17 -- backend/migrations
 
 ## 待补强证据
 
+- 在具备 Go 工具链的服务器上运行后端测试与编译。
+- 启动 Docker daemon 或在服务器构建候选镜像。
+- 真实用户级生成、历史、视频、账号恢复测试。
+- 可信主机基线与生产切换。
+
 - 候选构建的镜像 ID 与 `COMMIT` 构建参数。
 - 候选 Go 测试、前端类型/i18n 检查、`vite build`、Docker build 原始输出。
 - PostgreSQL dump 大小与 SHA-256。
