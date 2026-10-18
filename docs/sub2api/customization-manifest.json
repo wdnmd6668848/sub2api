@@ -22,7 +22,7 @@
     "conflict_risk": "中",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19 candidate: frontend typecheck + i18n + vite build; ImageStudioView chunk 8xpis2Hr.js; keyword present"
+    "replay_evidence": null
   },
   {
     "id": "image-reference-single",
@@ -44,7 +44,7 @@
     "conflict_risk": "低",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19 candidate source review: UI single file input; typecheck/build passed"
+    "replay_evidence": null
   },
   {
     "id": "image-model-priority",
@@ -74,7 +74,7 @@
     "conflict_risk": "高",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19 candidate static: setting constant/read/write/audit/UI present; vue-tsc/i18n/vite build passed; HIGH RISK openai_images.go diff is 309+/234- because it carries v0.2.13 gateway loop; Go compile/tests and runtime model fallback required before production"
+    "replay_evidence": null
   },
   {
     "id": "image-presets",
@@ -100,7 +100,7 @@
     "conflict_risk": "低",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19 candidate: ImageStudioView chunk contains 商品换背景; i18n/build passed"
+    "replay_evidence": null
   },
   {
     "id": "image-history",
@@ -128,7 +128,7 @@
     "conflict_risk": "高",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19 candidate static: handler, retention 10, 3 routes and user API present; frontend typecheck/build passed; Go tests blocked because Go unavailable"
+    "replay_evidence": null
   },
   {
     "id": "image-canvas",
@@ -153,7 +153,7 @@
     "conflict_risk": "低",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19 candidate: ImageCanvasView-pV7vta4h.js built; route and sidebar source present"
+    "replay_evidence": null
   },
   {
     "id": "video-studio",
@@ -179,7 +179,7 @@
     "conflict_risk": "高",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19 candidate: VideoStudioView-swZhWJv-.js built; route/sidebar present"
+    "replay_evidence": null
   },
   {
     "id": "video-pricing-ui",
@@ -207,7 +207,7 @@
     "conflict_risk": "中",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19 candidate: GroupsView pricePerSecond labels merged into v0.2.17; typecheck/build passed"
+    "replay_evidence": null
   },
   {
     "id": "video-quick-key",
@@ -230,7 +230,7 @@
     "conflict_risk": "低",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19 candidate: VideoStudio source retained; typecheck/build passed"
+    "replay_evidence": null
   },
   {
     "id": "video-blob-download",
@@ -253,7 +253,7 @@
     "conflict_risk": "高",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19 candidate: CSP media-src merged into v0.2.17 config; typecheck/build passed"
+    "replay_evidence": null
   },
   {
     "id": "video-result-cache",
@@ -277,7 +277,7 @@
     "conflict_risk": "高",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19 candidate static: cache limit 2 and Grok wiring present; frontend build passed; Go tests and third-video eviction runtime test still required"
+    "replay_evidence": null
   },
   {
     "id": "strict-image-group",
@@ -299,7 +299,7 @@
     "conflict_risk": "高",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19 candidate static: strict group name and allow flag present in v0.2.17 source; Go runtime test blocked"
+    "replay_evidence": null
   },
   {
     "id": "video-group-bypass",
@@ -321,7 +321,7 @@
     "conflict_risk": "高",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19 candidate static: video create bypass merged into v0.2.17 handler; Go runtime test blocked"
+    "replay_evidence": null
   },
   {
     "id": "account-recovery-schedulable",
@@ -344,7 +344,7 @@
     "conflict_risk": "中",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19 candidate static: ClearError sets schedulable and RecoverAccountState reopens scheduling; Go runtime test blocked"
+    "replay_evidence": null
   },
   {
     "id": "i18n-modules",
@@ -373,15 +373,15 @@
     "conflict_risk": "中",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19 candidate: locale completeness 3/3 tests and vue-tsc passed"
+    "replay_evidence": null
   },
   {
     "id": "deployment-caddy",
     "name": "Caddy 站点、缓存与闲鱼恢复转发",
     "status": "deployment_required",
     "source_paths": [
-      "deploy/Caddyfile at commit 26d9e2c20",
-      "live /opt/sub2api/deploy/Caddyfile"
+      "live /opt/sub2api/deploy/Caddyfile",
+      "deploy/Caddyfile"
     ],
     "behaviors": [
       "生产域名与静态资源缓存",
@@ -400,7 +400,8 @@
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
     "evidence_paths": [
-      "commit 26d9e2c20:deploy/Caddyfile"
+      "commit 26d9e2c20:deploy/Caddyfile",
+      "docs/sub2api/EVIDENCE_INDEX.md"
     ],
     "replay_evidence": null
   },
@@ -427,7 +428,7 @@
     "conflict_risk": "中",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19 candidate: Dockerfile low-memory merge reviewed; image build blocked locally because Docker daemon unavailable"
+    "replay_evidence": null
   },
   {
     "id": "upstream-image-failover",
@@ -451,7 +452,7 @@
     "conflict_risk": "低",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "official_v0.2.13_baseline",
-    "replay_evidence": "2026-10-19 candidate: official v0.2.17 handler retained; failover tests require Go toolchain"
+    "replay_evidence": null
   },
   {
     "id": "upstream-v0.2.17-impact",
@@ -483,7 +484,7 @@
     "evidence_paths": [
       "docs/sub2api/CUSTOMIZATION_AUDIT_20261019.md"
     ],
-    "replay_evidence": "2026-10-19 candidate: upstream platform/limit logic restored; shared UI/i18n conflicts resolved; openai_images.go high-risk merge still requires Go compile and focused tests"
+    "replay_evidence": null
   },
   {
     "id": "prod-caddy-source-correction",
