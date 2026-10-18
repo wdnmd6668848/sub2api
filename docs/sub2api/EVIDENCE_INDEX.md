@@ -83,6 +83,19 @@ git diff --name-status v0.2.13..v0.2.17 -- backend/migrations
 
 生图模型优先顺序在 `integrated-v0.2.13` 工作区中尚未提交，必须直接读取工作区文件与 diff，不能只运行 `git show HEAD`。
 
+## 本地候选结果
+
+候选目录：`.studio-work/upgrade-v0.2.17`
+
+- 分支：`upgrade/v0.2.17-custom`。
+- 官方基础：`060d0160417782cd962a0c7f460f6cd4565d4916`。
+- 前端类型检查、i18n 测试、生产构建通过。
+- 前端设置相关测试 61/61 通过。
+- 严格静态候选审计通过。
+- 尚未通过：Go 测试/编译、Docker 镜像构建、真实工作台功能测试、生产主机基线与切换。
+
+详情：`CANDIDATE_VERIFICATION_20261019.md`。
+
 ## 待补强证据
 
 - 候选构建的镜像 ID 与 `COMMIT` 构建参数。
