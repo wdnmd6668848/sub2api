@@ -72,7 +72,7 @@
 
 已在独立 worktree `.studio-work/upgrade-v0.2.17` 建立并提交 `upgrade/v0.2.17-custom` 候选；测试过的候选标签 `candidate-v0.2.17-20261019` 指向 `09dca66de592a7aab61f150ff585a7a844466691`；分支 HEAD 可能包含后续文档提交。前端 `vue-tsc`、i18n 完整性、生产构建和相关设置测试 61/61 均通过；严格静态审计也通过。候选详细证据见 `CANDIDATE_VERIFICATION_20261019.md`。
 
-仍未运行 Go 测试/编译和 Docker 构建，也未做真实工作台功能测试。生产切换仍未发生。
+仍未运行 Go 测试/编译和 Docker 构建，也未做真实工作台功能测试。本机再次复核没有新增 SSH 私钥；现有 `known_hosts` 只证明历史主机记录。生产切换仍未发生。
 
 ## 阻断项
 
