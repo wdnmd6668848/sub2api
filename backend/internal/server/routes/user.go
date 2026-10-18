@@ -39,6 +39,9 @@ func RegisterUserRoutes(
 			user.POST("/auth-identities/bind/start", h.User.StartIdentityBinding)
 			user.GET("/api-keys/:id/usage/daily", panelRateLimiter.Heavy(), h.Usage.GetMyAPIKeyDailyUsage)
 			user.GET("/platform-quotas", h.User.GetMyPlatformQuotas)
+			user.GET("/image-history", h.User.ListImageHistory)
+			user.POST("/image-history", h.User.SaveImageHistory)
+			user.GET("/image-history/:generation_id/:image_id", h.User.DownloadImageHistory)
 
 			// 通知邮箱管理
 			notifyEmail := user.Group("/notify-email")

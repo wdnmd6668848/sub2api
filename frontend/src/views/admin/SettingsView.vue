@@ -7293,6 +7293,84 @@
           </div>
         </div>
 
+
+        <div class="card">
+          <div class="border-b border-gray-100 px-6 py-4 dark:border-dark-700">
+            <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
+              {{ t('admin.settings.features.imageModelPriority.title') }}
+            </h2>
+            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+              {{ t('admin.settings.features.imageModelPriority.description') }}
+            </p>
+          </div>
+          <div class="space-y-5 p-6">
+            <div>
+              <p class="text-sm font-medium text-gray-700 dark:text-gray-300">
+                {{ t('admin.settings.features.imageModelPriority.pick') }}
+              </p>
+              <div class="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <label
+                  v-for="candidate in imageStudioModelCandidates"
+                  :key="candidate"
+                  class="flex cursor-pointer items-center gap-2 rounded-lg border border-gray-200 px-3 py-2 text-sm dark:border-dark-700"
+                >
+                  <input
+                    type="checkbox"
+                    class="h-4 w-4 rounded border-gray-300 text-primary-600"
+                    :checked="form.image_studio_model_priority.includes(candidate)"
+                    @change="toggleImageModel(candidate, ($event.target as HTMLInputElement).checked)"
+                  />
+                  <span class="min-w-0 flex-1 truncate text-gray-800 dark:text-gray-200">{{ candidate }}</span>
+                </label>
+              </div>
+            </div>
+
+            <div v-if="form.image_studio_model_priority.length">
+              <p class="text-sm font-medium text-gray-700 dark:text-gray-300">
+                {{ t('admin.settings.features.imageModelPriority.order') }}
+              </p>
+              <div class="mt-2 space-y-2">
+                <div
+                  v-for="(model, index) in form.image_studio_model_priority"
+                  :key="model + index"
+                  class="flex items-center gap-2 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 dark:border-dark-700 dark:bg-dark-900"
+                >
+                  <span class="w-6 shrink-0 text-center text-xs font-semibold text-gray-400">{{ index + 1 }}</span>
+                  <span class="min-w-0 flex-1 truncate text-sm text-gray-800 dark:text-gray-200">{{ model }}</span>
+                  <button type="button" class="btn btn-secondary h-8 w-8 shrink-0 p-0" :disabled="index === 0" :title="t('admin.settings.features.imageModelPriority.moveUp')" @click="moveImageModel(index, -1)">
+                    <Icon name="chevronUp" size="sm" />
+                  </button>
+                  <button type="button" class="btn btn-secondary h-8 w-8 shrink-0 p-0" :disabled="index === form.image_studio_model_priority.length - 1" :title="t('admin.settings.features.imageModelPriority.moveDown')" @click="moveImageModel(index, 1)">
+                    <Icon name="chevronDown" size="sm" />
+                  </button>
+                  <button type="button" class="btn btn-secondary h-8 w-8 shrink-0 p-0" :title="t('admin.settings.features.imageModelPriority.remove')" @click="removeImageModel(index)">
+                    <Icon name="x" size="sm" />
+                  </button>
+                </div>
+              </div>
+            </div>
+            <p v-else class="text-xs text-amber-600 dark:text-amber-400">
+              {{ t('admin.settings.features.imageModelPriority.empty') }}
+            </p>
+
+            <div class="flex items-center gap-2">
+              <input
+                v-model="newImageModel"
+                class="input flex-1"
+                :placeholder="t('admin.settings.features.imageModelPriority.placeholder')"
+                @keyup.enter="addImageModel"
+              />
+              <button type="button" class="btn btn-secondary shrink-0" @click="addImageModel">
+                <Icon name="plus" size="sm" class="mr-1" />
+                {{ t('admin.settings.features.imageModelPriority.add') }}
+              </button>
+            </div>
+            <p class="text-xs text-gray-500 dark:text-gray-400">
+              {{ t('admin.settings.features.imageModelPriority.hint') }}
+            </p>
+          </div>
+        </div>
+
         <div class="card">
           <div class="border-b border-gray-100 px-6 py-4 dark:border-dark-700">
             <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
@@ -9014,6 +9092,7 @@ import type {
 import type { ProviderInstance } from "@/types/payment";
 import AppLayout from "@/components/layout/AppLayout.vue";
 import Icon from "@/components/icons/Icon.vue";
+import { imageStudioModelCandidates } from "@/views/admin/imageStudioModelCandidates";
 import Select, { type SelectOption } from "@/components/common/Select.vue";
 import {
   SITE_BILLING_MODES,
@@ -9168,6 +9247,26 @@ const { copyToClipboard } = useClipboard();
 const loading = ref(true);
 const loadFailed = ref(false);
 const saving = ref(false);
+const newImageModel = ref("");
+
+function addImageModel() {
+  const value = newImageModel.value.trim().toLowerCase();
+  if (!value) return;
+  if (!form.image_studio_model_priority.includes(value)) form.image_studio_model_priority.push(value);
+  newImageModel.value = "";
+}
+function toggleImageModel(model: string, checked: boolean) {
+  const index = form.image_studio_model_priority.indexOf(model);
+  if (checked && index === -1) form.image_studio_model_priority.push(model);
+  if (!checked && index !== -1) form.image_studio_model_priority.splice(index, 1);
+}
+function removeImageModel(index: number) { form.image_studio_model_priority.splice(index, 1); }
+function moveImageModel(index: number, delta: number) {
+  const target = index + delta;
+  if (target < 0 || target >= form.image_studio_model_priority.length) return;
+  const [item] = form.image_studio_model_priority.splice(index, 1);
+  form.image_studio_model_priority.splice(target, 0, item);
+}
 const testingSmtp = ref(false);
 const sendingTestEmail = ref(false);
 const smtpPasswordManuallyEdited = ref(false);
@@ -10057,6 +10156,7 @@ const form = reactive<SettingsForm>({
   channel_monitor_hide_user_ranking: false,
   // Available Channels feature switch
   available_channels_enabled: false,
+  image_studio_model_priority: [] as string[],
   // Subscription feature switch (user sidebar "My Subscriptions" entry)
   subscription_enabled: true,
   // Model Plaza feature switches + description
@@ -11792,6 +11892,7 @@ async function saveSettings() {
       channel_monitor_hide_user_ranking: Boolean(form.channel_monitor_hide_user_ranking),
       // Available Channels feature switch
       available_channels_enabled: form.available_channels_enabled,
+      image_studio_model_priority: form.image_studio_model_priority,
       // Subscription feature switch
       subscription_enabled: form.subscription_enabled,
       // Model Plaza feature switches + description

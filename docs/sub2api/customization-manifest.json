@@ -1,0 +1,515 @@
+[
+  {
+    "id": "image-studio",
+    "name": "生图工作台",
+    "status": "local_required",
+    "source_paths": [
+      "frontend/src/views/user/ImageStudioView.vue",
+      "frontend/src/router/index.ts",
+      "frontend/src/components/layout/AppSidebar.vue"
+    ],
+    "behaviors": [
+      "用户用自己的 API Key 生图",
+      "文字生图与参考图生图",
+      "结果预览、下载、继续改图"
+    ],
+    "dependencies": [
+      "frontend/src/api/user.ts",
+      "backend/internal/server/routes/user.go"
+    ],
+    "verify": "普通用户打开 /image-studio 并完成生成",
+    "upstream_relation": "v0.2.13 无此用户工作台",
+    "conflict_risk": "中",
+    "evidence": "v0.2.13..c374773a3 local source diff",
+    "evidence_basis": "confirmed_local_source_diff",
+    "replay_evidence": "2026-10-19 candidate: frontend typecheck + i18n + vite build; ImageStudioView chunk 8xpis2Hr.js; keyword present"
+  },
+  {
+    "id": "image-reference-single",
+    "name": "生图工作台单张参考图",
+    "status": "local_required",
+    "source_paths": [
+      "frontend/src/views/user/ImageStudioView.vue"
+    ],
+    "behaviors": [
+      "用户工作台当前最多选择 1 张参考图",
+      "支持 PNG/JPG/WebP，单张最大 20 MB",
+      "图片历史保存 API 可接收 1-4 张生成结果"
+    ],
+    "dependencies": [
+      "OpenAI images edits API"
+    ],
+    "verify": "用户工作台实际只能选择 1 张参考图；若以后要实现 4 张，必须作为新定制单独变更。",
+    "upstream_relation": "本站行为差异",
+    "conflict_risk": "低",
+    "evidence": "v0.2.13..c374773a3 local source diff",
+    "evidence_basis": "confirmed_local_source_diff",
+    "replay_evidence": "2026-10-19 candidate source review: UI single file input; typecheck/build passed"
+  },
+  {
+    "id": "image-model-priority",
+    "name": "生图模型优先顺序与自动降级",
+    "status": "local_required",
+    "source_paths": [
+      "backend/internal/service/image_studio_models.go",
+      "backend/internal/service/gateway_image_model_priority.go",
+      "backend/internal/service/openai_images_model_fallback.go",
+      "backend/internal/handler/openai_images.go",
+      "backend/internal/service/domain_constants.go",
+      "frontend/src/views/admin/SettingsView.vue",
+      "frontend/src/views/user/ImageStudioView.vue"
+    ],
+    "behaviors": [
+      "管理员可勾选并上下排序生图模型",
+      "用户生图按管理员顺序逐个尝试",
+      "当前模型失败且未写出响应时自动切换下一个模型",
+      "内容审核等请求级失败不跨模型重试"
+    ],
+    "dependencies": [
+      "image_studio_model_priority 设置项",
+      "管理员系统设置 API"
+    ],
+    "verify": "后台排序保存后，用户生图按顺序命中模型并在首个失败时降级",
+    "upstream_relation": "v0.2.13 无此功能",
+    "conflict_risk": "高",
+    "evidence": "v0.2.13..c374773a3 local source diff",
+    "evidence_basis": "confirmed_local_source_diff",
+    "replay_evidence": "2026-10-19 candidate static: setting constant/read/write/audit/UI present; vue-tsc/i18n/vite build passed; HIGH RISK openai_images.go diff is 309+/234- because it carries v0.2.13 gateway loop; Go compile/tests and runtime model fallback required before production"
+  },
+  {
+    "id": "image-presets",
+    "name": "新手模板、风格和草稿记忆",
+    "status": "local_required",
+    "source_paths": [
+      "frontend/src/views/user/studioPresets.ts",
+      "frontend/src/views/user/ImageStudioView.vue"
+    ],
+    "behaviors": [
+      "商品换背景",
+      "头像照片",
+      "宣传海报",
+      "AI 改图",
+      "摄影写实、动漫插画、水彩、简洁商业 4 个风格",
+      "浏览器保存最多 32KB 的生成草稿"
+    ],
+    "dependencies": [
+      "imageStudio 词库"
+    ],
+    "verify": "四个模板能填充对应提示词",
+    "upstream_relation": "本站独有",
+    "conflict_risk": "低",
+    "evidence": "v0.2.13..c374773a3 local source diff",
+    "evidence_basis": "confirmed_local_source_diff",
+    "replay_evidence": "2026-10-19 candidate: ImageStudioView chunk contains 商品换背景; i18n/build passed"
+  },
+  {
+    "id": "image-history",
+    "name": "最近 10 次图片历史",
+    "status": "local_required",
+    "source_paths": [
+      "backend/internal/handler/image_history_handler.go",
+      "backend/internal/handler/image_history_handler_test.go",
+      "backend/internal/handler/user_handler.go",
+      "backend/internal/server/routes/user.go",
+      "frontend/src/views/user/ImageStudioView.vue",
+      "frontend/src/api/user.ts"
+    ],
+    "behaviors": [
+      "每位用户保留最近 10 次生成",
+      "历史图片受保护下载",
+      "超出上限自动清理最旧记录"
+    ],
+    "dependencies": [
+      "/app/data/image-history",
+      "user.image-history 路由"
+    ],
+    "verify": "上传后列表可见，刷新可下载",
+    "upstream_relation": "本站独有",
+    "conflict_risk": "高",
+    "evidence": "v0.2.13..c374773a3 local source diff",
+    "evidence_basis": "confirmed_local_source_diff",
+    "replay_evidence": "2026-10-19 candidate static: handler, retention 10, 3 routes and user API present; frontend typecheck/build passed; Go tests blocked because Go unavailable"
+  },
+  {
+    "id": "image-canvas",
+    "name": "无限创作画布",
+    "status": "local_required",
+    "source_paths": [
+      "frontend/src/views/user/ImageCanvasView.vue",
+      "frontend/src/router/index.ts",
+      "frontend/src/components/layout/AppSidebar.vue"
+    ],
+    "behaviors": [
+      "最多 12 个本地节点",
+      "拖拽、平移、缩放",
+      "画布内生成图片变体"
+    ],
+    "dependencies": [
+      "localStorage",
+      "生图专用分组 Key"
+    ],
+    "verify": "打开 /image-canvas，添加、上传、生成、刷新后布局保留",
+    "upstream_relation": "本站独有",
+    "conflict_risk": "低",
+    "evidence": "v0.2.13..c374773a3 local source diff",
+    "evidence_basis": "confirmed_local_source_diff",
+    "replay_evidence": "2026-10-19 candidate: ImageCanvasView-pV7vta4h.js built; route and sidebar source present"
+  },
+  {
+    "id": "video-studio",
+    "name": "视频工作台",
+    "status": "local_required",
+    "source_paths": [
+      "frontend/src/views/user/VideoStudioView.vue",
+      "frontend/src/router/index.ts",
+      "frontend/src/components/layout/AppSidebar.vue"
+    ],
+    "behaviors": [
+      "文字生视频与参考图生视频",
+      "异步提交与状态轮询",
+      "模型、时长、分辨率、比例选择",
+      "浏览器 IndexedDB 缓存最近视频"
+    ],
+    "dependencies": [
+      "Grok video endpoints",
+      "video group pricing"
+    ],
+    "verify": "打开 /video-studio 并提交测试任务",
+    "upstream_relation": "v0.2.13 有视频后端，无此用户工作台",
+    "conflict_risk": "高",
+    "evidence": "v0.2.13..c374773a3 local source diff",
+    "evidence_basis": "confirmed_local_source_diff",
+    "replay_evidence": "2026-10-19 candidate: VideoStudioView-swZhWJv-.js built; route/sidebar present"
+  },
+  {
+    "id": "video-pricing-ui",
+    "name": "视频价格与预计费用",
+    "status": "local_required",
+    "source_paths": [
+      "frontend/src/views/user/VideoStudioView.vue",
+      "frontend/src/views/admin/GroupsView.vue",
+      "frontend/src/i18n/locales/zh/admin/overview.ts",
+      "frontend/src/i18n/locales/en/admin/overview.ts"
+    ],
+    "behaviors": [
+      "读取模型级和分辨率级价格",
+      "价格 0 视为有效",
+      "显示每秒价格和预计总价"
+    ],
+    "dependencies": [
+      "video_model_prices",
+      "video_price_480p",
+      "video_price_720p",
+      "video_price_1080p"
+    ],
+    "verify": "两个分组设置不同价格后工作台同步显示",
+    "upstream_relation": "后端字段已在上游，工作台展示为本站定制",
+    "conflict_risk": "中",
+    "evidence": "v0.2.13..c374773a3 local source diff",
+    "evidence_basis": "confirmed_local_source_diff",
+    "replay_evidence": "2026-10-19 candidate: GroupsView pricePerSecond labels merged into v0.2.17; typecheck/build passed"
+  },
+  {
+    "id": "video-quick-key",
+    "name": "快速创建视频 Key",
+    "status": "local_required",
+    "source_paths": [
+      "frontend/src/views/user/VideoStudioView.vue"
+    ],
+    "behaviors": [
+      "无视频 Key 时一键创建",
+      "不设置额度、过期时间和速率限制",
+      "创建后自动选中"
+    ],
+    "dependencies": [
+      "keysAPI.create",
+      "video group detection"
+    ],
+    "verify": "无视频 Key 用户点击后能创建并提交任务",
+    "upstream_relation": "本站独有",
+    "conflict_risk": "低",
+    "evidence": "v0.2.13..c374773a3 local source diff",
+    "evidence_basis": "confirmed_local_source_diff",
+    "replay_evidence": "2026-10-19 candidate: VideoStudio source retained; typecheck/build passed"
+  },
+  {
+    "id": "video-blob-download",
+    "name": "Bearer Blob 预览与下载",
+    "status": "local_required",
+    "source_paths": [
+      "frontend/src/views/user/VideoStudioView.vue",
+      "backend/internal/config/config.go"
+    ],
+    "behaviors": [
+      "fetch 携带 Authorization",
+      "Blob URL 预览和下载",
+      "CSP 放行 media blob"
+    ],
+    "dependencies": [
+      "media-src 'self' blob: data: https:"
+    ],
+    "verify": "刷新后视频有正常时长并可下载",
+    "upstream_relation": "本站前端行为与 CSP 调整",
+    "conflict_risk": "高",
+    "evidence": "v0.2.13..c374773a3 local source diff",
+    "evidence_basis": "confirmed_local_source_diff",
+    "replay_evidence": "2026-10-19 candidate: CSP media-src merged into v0.2.17 config; typecheck/build passed"
+  },
+  {
+    "id": "video-result-cache",
+    "name": "服务器保留最近 2 个视频",
+    "status": "local_required",
+    "source_paths": [
+      "backend/internal/service/video_result_cache.go",
+      "backend/internal/service/grok_media.go"
+    ],
+    "behaviors": [
+      "每位用户最多 2 个视频",
+      "单视频最大 64MB",
+      "上游过期时回退本地缓存"
+    ],
+    "dependencies": [
+      "/app/data/video-history",
+      "用户上下文 UserID"
+    ],
+    "verify": "生成并预览后刷新仍可播放，第三个生成后最旧缓存消失",
+    "upstream_relation": "本站独有",
+    "conflict_risk": "高",
+    "evidence": "v0.2.13..c374773a3 local source diff",
+    "evidence_basis": "confirmed_local_source_diff",
+    "replay_evidence": "2026-10-19 candidate static: cache limit 2 and Grok wiring present; frontend build passed; Go tests and third-video eviction runtime test still required"
+  },
+  {
+    "id": "strict-image-group",
+    "name": "严格生图分组限制",
+    "status": "local_required",
+    "source_paths": [
+      "backend/internal/service/image_generation_intent.go"
+    ],
+    "behaviors": [
+      "只有生图专用-GPT-image2 分组可生图",
+      "未分组 Key 不允许生图"
+    ],
+    "dependencies": [
+      "Group.Name",
+      "AllowImageGeneration"
+    ],
+    "verify": "其他分组 Key 调 /v1/images/generations 返回禁止",
+    "upstream_relation": "本站有意改变上游宽松规则",
+    "conflict_risk": "高",
+    "evidence": "v0.2.13..c374773a3 local source diff",
+    "evidence_basis": "confirmed_local_source_diff",
+    "replay_evidence": "2026-10-19 candidate static: strict group name and allow flag present in v0.2.17 source; Go runtime test blocked"
+  },
+  {
+    "id": "video-group-bypass",
+    "name": "视频分组绕过生图门禁",
+    "status": "local_required",
+    "source_paths": [
+      "backend/internal/handler/grok_media.go"
+    ],
+    "behaviors": [
+      "视频创建不检查生图分组",
+      "视频创建不占用生图并发槽",
+      "图片请求仍严格检查"
+    ],
+    "dependencies": [
+      "isGrokVideoCreateEndpoint"
+    ],
+    "verify": "纯视频分组 Key 可以提交 /v1/videos/generations",
+    "upstream_relation": "本站行为差异",
+    "conflict_risk": "高",
+    "evidence": "v0.2.13..c374773a3 local source diff",
+    "evidence_basis": "confirmed_local_source_diff",
+    "replay_evidence": "2026-10-19 candidate static: video create bypass merged into v0.2.17 handler; Go runtime test blocked"
+  },
+  {
+    "id": "account-recovery-schedulable",
+    "name": "账号恢复重新打开调度",
+    "status": "local_required",
+    "source_paths": [
+      "backend/internal/repository/account_repo.go",
+      "backend/internal/service/ratelimit_service.go"
+    ],
+    "behaviors": [
+      "ClearError 时恢复 schedulable=true",
+      "测试成功可修复半死状态",
+      "管理员禁用的账号不自动启用"
+    ],
+    "dependencies": [
+      "scheduled auto_recover"
+    ],
+    "verify": "构造失败后成功测试，status=active 且 schedulable=true",
+    "upstream_relation": "上游有 auto_recover 基础逻辑，本站修复半死状态",
+    "conflict_risk": "中",
+    "evidence": "v0.2.13..c374773a3 local source diff",
+    "evidence_basis": "confirmed_local_source_diff",
+    "replay_evidence": "2026-10-19 candidate static: ClearError sets schedulable and RecoverAccountState reopens scheduling; Go runtime test blocked"
+  },
+  {
+    "id": "i18n-modules",
+    "name": "工作台模块化中英文词库",
+    "status": "local_required",
+    "source_paths": [
+      "frontend/src/i18n/locales/zh/imageStudio.ts",
+      "frontend/src/i18n/locales/zh/videoStudio.ts",
+      "frontend/src/i18n/locales/zh/imageCanvas.ts",
+      "frontend/src/i18n/locales/en/imageStudio.ts",
+      "frontend/src/i18n/locales/en/videoStudio.ts",
+      "frontend/src/i18n/locales/en/imageCanvas.ts",
+      "frontend/src/i18n/locales/zh/index.ts",
+      "frontend/src/i18n/locales/en/index.ts"
+    ],
+    "behaviors": [
+      "工作台和画布的中英文文案",
+      "侧栏入口名称",
+      "视频价格每秒文案"
+    ],
+    "dependencies": [
+      "v0.2.13 模块化 i18n 结构"
+    ],
+    "verify": "中英文切换无缺键和 TypeScript 错误",
+    "upstream_relation": "结构跟随上游，新增本站模块",
+    "conflict_risk": "中",
+    "evidence": "v0.2.13..c374773a3 local source diff",
+    "evidence_basis": "confirmed_local_source_diff",
+    "replay_evidence": "2026-10-19 candidate: locale completeness 3/3 tests and vue-tsc passed"
+  },
+  {
+    "id": "deployment-caddy",
+    "name": "Caddy 站点、缓存与闲鱼恢复转发",
+    "status": "deployment_required",
+    "source_paths": [
+      "deploy/Caddyfile at commit 26d9e2c20",
+      "live /opt/sub2api/deploy/Caddyfile"
+    ],
+    "behaviors": [
+      "生产域名与静态资源缓存",
+      "/xianyu-recovery/* 转发到宿主机 8787",
+      "真实客户端 IP 与 Cloudflare 头",
+      "请求体上限 100 MB",
+      "当前文档快照是官方示例域名，必须读取服务器实际配置"
+    ],
+    "dependencies": [
+      "sub2api-caddy 容器",
+      "宿主机 8787 恢复服务"
+    ],
+    "verify": "Caddy validate 通过且首页/恢复路由正常",
+    "upstream_relation": "服务器部署层定制",
+    "conflict_risk": "高",
+    "evidence": "v0.2.13..c374773a3 local source diff",
+    "evidence_basis": "confirmed_local_source_diff",
+    "evidence_paths": [
+      "commit 26d9e2c20:deploy/Caddyfile"
+    ],
+    "replay_evidence": null
+  },
+  {
+    "id": "low-memory-build",
+    "name": "低内存构建适配",
+    "status": "deployment_required",
+    "source_paths": [
+      "Dockerfile",
+      "frontend/vite.config.ts"
+    ],
+    "behaviors": [
+      "NODE_OPTIONS 内存上限",
+      "SKIP_VITE_CHECKER 独立类型检查",
+      "GOMAXPROCS=1",
+      "可选国内 npm 镜像"
+    ],
+    "dependencies": [
+      "2GB 服务器",
+      "Docker BuildKit"
+    ],
+    "verify": "构建完成且单独执行 i18n/类型检查",
+    "upstream_relation": "为本站服务器资源限制做的构建适配",
+    "conflict_risk": "中",
+    "evidence": "v0.2.13..c374773a3 local source diff",
+    "evidence_basis": "confirmed_local_source_diff",
+    "replay_evidence": "2026-10-19 candidate: Dockerfile low-memory merge reviewed; image build blocked locally because Docker daemon unavailable"
+  },
+  {
+    "id": "upstream-image-failover",
+    "name": "图片请求自动切换上游账号",
+    "status": "upstream_native",
+    "source_paths": [
+      "backend/internal/handler/openai_images.go",
+      "backend/internal/handler/openai_images_failover_test.go",
+      "backend/internal/service/openai_images.go"
+    ],
+    "behaviors": [
+      "图片上游失败时切换账号",
+      "切换前未向客户端写入时允许重试",
+      "切换后保持协议兼容"
+    ],
+    "dependencies": [
+      "v0.2.13 原生 failover"
+    ],
+    "verify": "运行 openai_images_failover_test.go",
+    "upstream_relation": "官方已实现",
+    "conflict_risk": "低",
+    "evidence": "v0.2.13..c374773a3 local source diff",
+    "evidence_basis": "official_v0.2.13_baseline",
+    "replay_evidence": "2026-10-19 candidate: official v0.2.17 handler retained; failover tests require Go toolchain"
+  },
+  {
+    "id": "upstream-v0.2.17-impact",
+    "name": "v0.2.17 与定制共享文件的升级冲突",
+    "status": "upgrade_gate",
+    "source_paths": [
+      "Dockerfile",
+      "backend/internal/config/config.go",
+      "frontend/src/views/admin/GroupsView.vue",
+      "backend/migrations/242_drop_platform_check_constraints.sql",
+      "backend/migrations/242_group_i18n.sql",
+      "backend/migrations/243_gemini_cached_contents.sql",
+      "backend/migrations/244_gemini_cached_contents_channel_usage.sql",
+      "backend/migrations/245_gemini_cached_contents_mutation_lease.sql"
+    ],
+    "behaviors": [
+      "在官方目标版本上叠加本地改动，不整文件覆盖",
+      "迁移 242-245 执行前必须有可验证数据库备份",
+      "回滚旧镜像前确认旧版能读取新 schema"
+    ],
+    "dependencies": [
+      "official target commit 060d0160417782cd962a0c7f460f6cd4565d4916"
+    ],
+    "verify": "运行 scripts/sub2api/audit-customizations.sh 并在升级记录中逐项记录 replay 决策",
+    "upstream_relation": "v0.2.13..v0.2.17 上游新增",
+    "conflict_risk": "高",
+    "evidence": "git diff v0.2.13..v0.2.17",
+    "evidence_basis": "official_release_delta",
+    "evidence_paths": [
+      "docs/sub2api/CUSTOMIZATION_AUDIT_20261019.md"
+    ],
+    "replay_evidence": "2026-10-19 candidate: upstream platform/limit logic restored; shared UI/i18n conflicts resolved; openai_images.go high-risk merge still requires Go compile and focused tests"
+  },
+  {
+    "id": "prod-caddy-source-correction",
+    "name": "生产 Caddy 来源与文档快照差异",
+    "status": "deployment_gate",
+    "source_paths": [
+      "live /opt/sub2api/deploy/Caddyfile",
+      "deploy/Caddyfile"
+    ],
+    "behaviors": [
+      "当前本地 deploy/Caddyfile 是 api.sub2api.com 官方示例",
+      "真实生产配置须从服务器只读采集后比对",
+      "应用镜像升级不得顺带重写 Caddy"
+    ],
+    "dependencies": [
+      "verified SSH host identity"
+    ],
+    "verify": "server baseline 的 Caddy 校验和与当前生产文件一致，且未改变闲鱼转发",
+    "upstream_relation": "历史部署层定制",
+    "conflict_risk": "高",
+    "evidence": "CUSTOMIZATION_AUDIT_20261019 section 4 and 5",
+    "evidence_basis": "historical_commit_plus_current_file_conflict",
+    "evidence_paths": [
+      "docs/sub2api/CUSTOMIZATION_AUDIT_20261019.md",
+      "commit 26d9e2c20:deploy/Caddyfile"
+    ],
+    "replay_evidence": null
+  }
+]

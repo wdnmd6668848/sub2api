@@ -533,6 +533,10 @@ const (
 	// sidebar entry is hidden. Defaults to false (opt-in feature).
 	SettingKeyAvailableChannelsEnabled = "available_channels_enabled"
 
+	// SettingKeyImageStudioModelPriority is the admin-configured ordered list of
+	// image generation models the user-facing image studio should try.
+	SettingKeyImageStudioModelPriority = "image_studio_model_priority"
+
 	// SettingKeySubscriptionEnabled is a DB-backed soft switch for the user-facing
 	// subscription surface: sidebar entries, purchase-page subscription tab, header
 	// progress badge, usage billing-type filter and the /subscriptions route. When

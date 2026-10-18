@@ -742,6 +742,9 @@ export interface SystemSettings {
   // Available Channels feature switch
   available_channels_enabled: boolean;
 
+  // Ordered image models the user-facing studio tries first
+  image_studio_model_priority: string[];
+
   // Subscription feature switch (user sidebar "My Subscriptions" entry)
   subscription_enabled: boolean;
 
@@ -1053,6 +1056,9 @@ export interface UpdateSettingsRequest {
 
   // Available Channels feature switch
   available_channels_enabled?: boolean;
+
+  // Ordered image models the user-facing studio tries first
+  image_studio_model_priority?: string[];
 
   // Subscription feature switch
   subscription_enabled?: boolean;

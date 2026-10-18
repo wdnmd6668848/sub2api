@@ -22,6 +22,7 @@ type UserHandler struct {
 	emailCache            service.EmailCache
 	affiliateService      *service.AffiliateService
 	userPlatformQuotaRepo service.UserPlatformQuotaRepository
+	imageHistory          *imageHistoryStore
 }
 
 // NewUserHandler creates a new UserHandler
@@ -40,6 +41,7 @@ func NewUserHandler(
 		emailCache:            emailCache,
 		affiliateService:      affiliateService,
 		userPlatformQuotaRepo: userPlatformQuotaRepo,
+		imageHistory:          newImageHistoryStore(),
 	}
 }
 

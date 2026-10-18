@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Bump the emitted stylesheet fingerprint after the August 2026 cache incident. */
+:root {
+  --sub2api-css-build: 20260825;
+}
+
 @layer base {
   * {
     @apply border-gray-200 dark:border-dark-700;

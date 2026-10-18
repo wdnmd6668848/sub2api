@@ -1,0 +1,97 @@
+# Upgrade Evidence Index
+
+生成日期：2026-10-19
+
+本页集中记录不可变版本身份和证据边界，方便陌生维护者复核。
+
+## 版本身份
+
+| 项目 | 值 |
+| --- | --- |
+| 官方仓库 | `https://github.com/Wei-Shaw/sub2api` |
+| 当前历史基线 | `v0.2.13` |
+| 当前历史基线 commit | `3040209f205472038c1ba745a1bedd2edd9053b1` |
+| 目标官方 release | `v0.2.17` |
+| 目标 release 时间 | 2026-10-16T04:41:43Z |
+| 目标 tag 对象 | `6d6c4e701a463dcf83c261e8428e93423d6c0b3e` |
+| 目标最终 commit | `060d0160417782cd962a0c7f460f6cd4565d4916` |
+| 目标 commit 时间 | 2026-10-16T12:28:11+08:00 |
+| 本地集成 HEAD | `6adad67c064e2a1f41184f1486d16a20dc7f0029` |
+| 本地定制记录 | `c374773a30178a0f1ae085a33d2af17bac66926b` |
+
+官方 release API 已确认目标版本 `draft=false`、`prerelease=false`。tag 对象哈希不能代替最终提交哈希；两类值都保留在升级记录中。
+
+## 证据边界
+
+- A 级：官方 tag 与本地源码直接差异，可复核行为。
+- B 级：历史部署记录、历史提交或补丁，但不证明今天的服务器状态。
+- C 级：临时脚本、旧文档或推断，只能作为调查线索。
+- 本地 `v0.2.13` 快照有未提交改动；不能只看 Git 历史恢复全部行为。
+- 当前服务器状态仍需可信、实时、只读采集。
+
+## 硬门禁摘要
+
+1. 官方稳定 release 与 tag 最终 commit 已确认。
+2. 候选必须从干净 worktree 建立，并通过唯一清单和候选审计。
+3. 全部定制条目必须有 replay 决定与验收证据。
+4. PostgreSQL 备份必须非空并记录大小与 SHA-256。
+5. 目标迁移 `242`-`245` 必须实际确认应用。
+6. 只替换 `sub2api` 容器，不碰持久化数据、Caddy 或闲鱼容器。
+7. 回滚前必须确认旧应用能读取迁移后的 schema，不能盲目恢复数据库。
+
+## 权威文件清单
+
+升级相关文档与脚本都在 `docs/sub2api/` 和 `scripts/sub2api/`：
+
+- `EVIDENCE_INDEX.md`：版本身份与证据边界。
+- `CUSTOMIZATION_AUDIT_20261019.md`：完整盘点与冲突分析。
+- `CUSTOMIZATIONS.md`：面向维护者的行为说明。
+- `customization-manifest.json`：机器可读的 20 条定制/门禁条目（其中 15 条应用定制、2 条部署约束、1 条上游原生、2 条升级门禁）。
+- `UPGRADE_WORKFLOW.md`：生产升级门禁。
+- `CANDIDATE_REPLAY_RUNBOOK.md`：候选 worktree 与重放操作。
+- `REPLAY_LEDGER_v0.2.17.md`：当前升级逐项决定表。
+- `DEPLOYMENT_AND_ROLLBACK.md`：部署与回滚边界。
+- `UPGRADE_READINESS_20261019.md`：当前 ready / blocked 状态。
+- `TAKEOVER_DRILL.md`：陌生 Agent 的只读接管演练。
+- `SECRET_SAFE_ENV_HANDLING.md`：Compose/`.env` 的脱敏与键集合审计。
+
+这些文件的副本在 skill 的 `references/`，脚本副本在 `scripts/`；`check-package-sync.sh` 比较项目权威文件与 skill 副本。项目根的 `AGENTS.md` 仍规定任何升级前必须读取四份核心文件。
+
+## Release 证据
+
+官方 release API 查询：
+
+- URL：`https://api.github.com/repos/Wei-Shaw/sub2api/releases/tags/v0.2.17`
+- tag：`v0.2.17`
+- 发布时间：`2026-10-16T04:41:43Z`
+- `draft=false`、`prerelease=false`
+- `target_commitish=main`
+- tag 对象：`6d6c4e701a463dcf83c261e8428e93423d6c0b3e`
+- 解析后提交：`060d0160417782cd962a0c7f460f6cd4565d4916`
+
+## 源码证据命令
+
+可在本地集成仓库复现主要盘点结果：
+
+```bash
+git diff --name-status v0.2.13..c374773a3
+git diff --stat v0.2.13..c374773a3
+git diff v0.2.13..v0.2.17 -- Dockerfile backend/internal/config/config.go frontend/src/views/admin/GroupsView.vue
+git diff --name-status v0.2.13..v0.2.17 -- backend/migrations
+```
+
+生图模型优先顺序在 `integrated-v0.2.13` 工作区中尚未提交，必须直接读取工作区文件与 diff，不能只运行 `git show HEAD`。
+
+## 待补强证据
+
+- 候选构建的镜像 ID 与 `COMMIT` 构建参数。
+- 候选 Go 测试、前端类型/i18n 检查、`vite build`、Docker build 原始输出。
+- PostgreSQL dump 大小与 SHA-256。
+- 生产 schema migration 实际结果。
+- Caddy 与 Compose 的生产文件校验和。
+- 线上入口静态资源的本地/远端 SHA-256 对比。
+- 升级后 Postgres、Redis、Caddy、闲鱼容器的启动时间/health 对比。
+
+## 结果状态
+
+生产升级尚未执行；阻塞项是缺少可信服务器会话和实时基线。已完成的产物与验证见 `UPGRADE_READINESS_20261019.md`。

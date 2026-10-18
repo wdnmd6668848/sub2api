@@ -128,7 +128,8 @@ func (h *OpenAIGatewayHandler) handleGrokMedia(c *gin.Context, endpoint service.
 	setOpsEndpointContext(c, "", int16(service.RequestTypeSync))
 
 	if endpoint.IsGenerationRequest() {
-		if !service.GroupAllowsImageGeneration(apiKey.Group) {
+		isVideoCreate := isGrokVideoCreateEndpoint(endpoint)
+		if !isVideoCreate && !service.GroupAllowsImageGeneration(apiKey.Group) {
 			h.errorResponse(c, http.StatusForbidden, "permission_error", service.ImageGenerationPermissionMessage())
 			return
 		}
@@ -139,12 +140,14 @@ func (h *OpenAIGatewayHandler) handleGrokMedia(c *gin.Context, endpoint service.
 				return
 			}
 		}
-		imageReleaseFunc, acquired := h.acquireImageGenerationSlot(c, streamStarted)
-		if !acquired {
-			return
-		}
-		if imageReleaseFunc != nil {
-			defer imageReleaseFunc()
+		if !isVideoCreate {
+			imageReleaseFunc, acquired := h.acquireImageGenerationSlot(c, streamStarted)
+			if !acquired {
+				return
+			}
+			if imageReleaseFunc != nil {
+				defer imageReleaseFunc()
+			}
 		}
 	}
 

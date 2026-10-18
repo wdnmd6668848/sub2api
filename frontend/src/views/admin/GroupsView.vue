@@ -1082,7 +1082,7 @@
           </div>
           <div class="grid grid-cols-3 gap-3">
             <div>
-              <label class="input-label">480p ($/s)</label>
+              <label class="input-label">{{ t(videoPricingI18nKey("pricePerSecond"), { resolution: "480p" }) }}</label>
               <input
                 v-model.number="createForm.video_price_480p"
                 type="number"
@@ -1093,7 +1093,7 @@
               />
             </div>
             <div>
-              <label class="input-label">720p ($/s)</label>
+              <label class="input-label">{{ t(videoPricingI18nKey("pricePerSecond"), { resolution: "720p" }) }}</label>
               <input
                 v-model.number="createForm.video_price_720p"
                 type="number"
@@ -1104,7 +1104,7 @@
               />
             </div>
             <div>
-              <label class="input-label">1080p ($/s)</label>
+              <label class="input-label">{{ t(videoPricingI18nKey("pricePerSecond"), { resolution: "1080p" }) }}</label>
               <input
                 v-model.number="createForm.video_price_1080p"
                 type="number"
@@ -1140,7 +1140,7 @@
                   class="block"
                 >
                   <span class="mb-1 block text-xs text-gray-500 dark:text-gray-400">
-                    {{ resolution.label }} ($/s)
+                    {{ t(videoPricingI18nKey("pricePerSecond"), { resolution: resolution.label }) }}
                   </span>
                   <input
                     v-model.number="createForm.video_model_prices[family.key][resolution.key]"
@@ -2722,7 +2722,7 @@
           </div>
           <div class="grid grid-cols-3 gap-3">
             <div>
-              <label class="input-label">480p ($/s)</label>
+              <label class="input-label">{{ t(videoPricingI18nKey("pricePerSecond"), { resolution: "480p" }) }}</label>
               <input
                 v-model.number="editForm.video_price_480p"
                 type="number"
@@ -2733,7 +2733,7 @@
               />
             </div>
             <div>
-              <label class="input-label">720p ($/s)</label>
+              <label class="input-label">{{ t(videoPricingI18nKey("pricePerSecond"), { resolution: "720p" }) }}</label>
               <input
                 v-model.number="editForm.video_price_720p"
                 type="number"
@@ -2744,7 +2744,7 @@
               />
             </div>
             <div>
-              <label class="input-label">1080p ($/s)</label>
+              <label class="input-label">{{ t(videoPricingI18nKey("pricePerSecond"), { resolution: "1080p" }) }}</label>
               <input
                 v-model.number="editForm.video_price_1080p"
                 type="number"
@@ -2780,7 +2780,7 @@
                   class="block"
                 >
                   <span class="mb-1 block text-xs text-gray-500 dark:text-gray-400">
-                    {{ resolution.label }} ($/s)
+                    {{ t(videoPricingI18nKey("pricePerSecond"), { resolution: resolution.label }) }}
                   </span>
                   <input
                     v-model.number="editForm.video_model_prices[family.key][resolution.key]"

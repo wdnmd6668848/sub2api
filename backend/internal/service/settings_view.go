@@ -213,6 +213,10 @@ type SystemSettings struct {
 	// Available Channels feature (user-facing aggregate view)
 	AvailableChannelsEnabled bool `json:"available_channels_enabled"`
 
+	// Image Studio model priority is the admin-configured ordered model list for
+	// user-facing image generation. Empty falls back to the built-in default.
+	ImageStudioModelPriority []string `json:"image_studio_model_priority"`
+
 	// Subscription feature switch: gates the whole user-facing subscription surface
 	// (sidebar entries, purchase-page subscription tab, header progress badge,
 	// usage billing-type filter, /subscriptions route). Pairs with PaymentBalanceDisabled

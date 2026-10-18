@@ -31,9 +31,15 @@ func ImageGenerationPermissionMessage() string {
 	return imageGenerationPermissionMessage
 }
 
-// GroupAllowsImageGeneration preserves ungrouped-key behavior and enforces the flag when a group is present.
+// IsImageGenerationGroupName identifies the only production group allowed to generate images.
+func IsImageGenerationGroupName(name string) bool {
+	name = strings.TrimSpace(name)
+	return name == "生图专用-GPT-image2"
+}
+
+// GroupAllowsImageGeneration only permits explicitly dedicated image groups.
 func GroupAllowsImageGeneration(group *Group) bool {
-	return group == nil || group.AllowImageGeneration
+	return group != nil && group.AllowImageGeneration && IsImageGenerationGroupName(group.Name)
 }
 
 // IsImageGenerationIntent classifies requests that can produce generated images.

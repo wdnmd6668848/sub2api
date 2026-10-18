@@ -431,6 +431,19 @@ func (s *SettingService) buildSystemSettingsUpdates(ctx context.Context, setting
 
 	// Available channels feature switch
 	updates[SettingKeyAvailableChannelsEnabled] = strconv.FormatBool(settings.AvailableChannelsEnabled)
+	if len(settings.ImageStudioModelPriority) == 0 {
+		settings.ImageStudioModelPriority = DefaultImageStudioModelPriority()
+	}
+	normalizedImagePriority := NormalizeImageStudioModelPriority(settings.ImageStudioModelPriority)
+	if len(normalizedImagePriority) == 0 {
+		normalizedImagePriority = DefaultImageStudioModelPriority()
+	}
+	settings.ImageStudioModelPriority = normalizedImagePriority
+	imagePriorityJSON, err := json.Marshal(normalizedImagePriority)
+	if err != nil {
+		return nil, fmt.Errorf("marshal image studio model priority: %w", err)
+	}
+	updates[SettingKeyImageStudioModelPriority] = string(imagePriorityJSON)
 
 	// Subscription feature switch
 	updates[SettingKeySubscriptionEnabled] = strconv.FormatBool(settings.SubscriptionEnabled)

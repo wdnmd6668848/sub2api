@@ -194,6 +194,34 @@ export async function getMyPlatformQuotas(): Promise<PlatformQuotasResponse> {
   return data
 }
 
+export interface ImageHistoryImage {
+  id: string
+  mime_type: string
+  size_bytes: number
+}
+
+export interface ImageHistoryItem {
+  id: string
+  prompt?: string
+  created_at: string
+  images: ImageHistoryImage[]
+}
+
+export interface ImageHistoryResponse {
+  items: ImageHistoryItem[]
+  limit: number
+}
+
+export async function getImageHistory(): Promise<ImageHistoryResponse> {
+  const { data } = await apiClient.get<ImageHistoryResponse>('/user/image-history')
+  return data
+}
+
+export async function saveImageHistory(prompt: string, images: Array<{ data_url: string }>): Promise<ImageHistoryResponse> {
+  const { data } = await apiClient.post<ImageHistoryResponse>('/user/image-history', { prompt, images })
+  return data
+}
+
 export const userAPI = {
   getProfile,
   updateProfile,
@@ -210,6 +238,8 @@ export const userAPI = {
   getAffiliateDetail,
   transferAffiliateQuota,
   getMyPlatformQuotas,
+  getImageHistory,
+  saveImageHistory,
 }
 
 export default userAPI

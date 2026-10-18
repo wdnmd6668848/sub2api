@@ -803,6 +803,13 @@ func (s *OpenAIGatewayService) forwardGrokMediaVideoContent(
 	token, requestID string,
 	startTime time.Time,
 ) (*OpenAIForwardResult, error) {
+	requestID = strings.TrimSpace(requestID)
+	if userID := videoResultCacheUserID(ctx, c); userID > 0 {
+		if served, serveErr := serveCachedGrokMediaVideoContent(c, userID, requestID, startTime); served != nil || serveErr != nil {
+			return served, serveErr
+		}
+	}
+
 	statusURL, err := buildGrokMediaURL(account, s.cfg, GrokMediaEndpointVideoStatus, requestID)
 	if err != nil {
 		return nil, err
@@ -843,6 +850,11 @@ func (s *OpenAIGatewayService) forwardGrokMediaVideoContent(
 		if statusResp.StatusCode < 400 {
 			return nil, fmt.Errorf("grok media status redirect is not allowed")
 		}
+		if userID := videoResultCacheUserID(ctx, c); userID > 0 {
+			if served, serveErr := serveCachedGrokMediaVideoContent(c, userID, requestID, startTime); served != nil || serveErr != nil {
+				return served, serveErr
+			}
+		}
 		return s.handleGrokMediaErrorResponse(ctx, statusResp, c, account, statusRequestID, "")
 	}
 	statusBody, err := ReadUpstreamResponseBody(statusResp.Body, s.cfg, c, openAITooLargeError)
@@ -859,6 +871,14 @@ func (s *OpenAIGatewayService) forwardGrokMediaVideoContent(
 	}
 	signedContent := contentURL != ""
 	if !signedContent {
+		statusText := strings.ToLower(strings.TrimSpace(gjson.GetBytes(statusBody, "status").String()))
+		if statusText == "expired" || statusText == "failed" || (statusText == "done" && strings.TrimSpace(gjson.GetBytes(statusBody, "video.url").String()) == "") {
+			if userID := videoResultCacheUserID(ctx, c); userID > 0 {
+				if served, serveErr := serveCachedGrokMediaVideoContent(c, userID, requestID, startTime); served != nil || serveErr != nil {
+					return served, serveErr
+				}
+			}
+		}
 		contentURL, err = buildGrokMediaURL(account, s.cfg, GrokMediaEndpointVideoContent, requestID)
 		if err != nil {
 			SetOpsLatencyMs(c, OpsUpstreamLatencyMsKey, time.Since(upstreamStart).Milliseconds())
@@ -901,12 +921,24 @@ func (s *OpenAIGatewayService) forwardGrokMediaVideoContent(
 		return nil, fmt.Errorf("grok media signed content redirect is not allowed")
 	}
 	if contentResp.StatusCode >= 400 && contentResp.StatusCode != http.StatusRequestedRangeNotSatisfiable {
+		if userID := videoResultCacheUserID(ctx, c); userID > 0 {
+			if served, serveErr := serveCachedGrokMediaVideoContent(c, userID, requestID, startTime); served != nil || serveErr != nil {
+				return served, serveErr
+			}
+		}
 		return s.handleGrokMediaErrorResponse(ctx, contentResp, c, account, contentRequestID, "")
 	}
 
 	s.updateGrokUsageFromResponse(withGrokTeamRateLimitModel(ctx, ""), account, contentResp.Header, contentResp.StatusCode)
-	if err := writeGrokMediaContentResponse(c, contentResp); err != nil {
+	body, mediaType, err := writeGrokMediaContentResponse(c, contentResp)
+	if err != nil {
 		return nil, err
+	}
+	if userID := videoResultCacheUserID(ctx, c); userID > 0 && len(body) > 0 {
+		if cacheErr := defaultVideoResultCache.save(userID, requestID, mediaType, body); cacheErr != nil {
+			// Local cache failure must not break an otherwise successful download.
+			_ = cacheErr
+		}
 	}
 	// Content download is an alternate completion observation: when status body is
 	// official done+video.url, attach billable units so the handler can claim once
@@ -1400,9 +1432,18 @@ func writeGrokMediaResponse(c *gin.Context, resp *http.Response, body []byte, fi
 	c.Data(resp.StatusCode, contentType, body)
 }
 
-func writeGrokMediaContentResponse(c *gin.Context, resp *http.Response) error {
+func writeGrokMediaContentResponse(c *gin.Context, resp *http.Response) ([]byte, string, error) {
 	if c == nil || resp == nil || resp.Body == nil {
-		return fmt.Errorf("grok media content response is incomplete")
+		return nil, "", fmt.Errorf("grok media content response is incomplete")
+	}
+
+	limited := io.LimitReader(resp.Body, videoResultCacheMaxSize+1)
+	body, err := io.ReadAll(limited)
+	if err != nil {
+		return nil, "", err
+	}
+	if len(body) > videoResultCacheMaxSize {
+		return nil, "", fmt.Errorf("video content exceeds local cache limit")
 	}
 
 	for _, name := range []string{
@@ -1413,19 +1454,21 @@ func writeGrokMediaContentResponse(c *gin.Context, resp *http.Response) error {
 		"Content-Disposition",
 	} {
 		if value := strings.TrimSpace(resp.Header.Get(name)); value != "" {
+			if name == "Content-Length" {
+				continue
+			}
 			c.Header(name, value)
 		}
 	}
-	if strings.TrimSpace(c.Writer.Header().Get("Content-Length")) == "" && resp.ContentLength >= 0 {
-		c.Header("Content-Length", strconv.FormatInt(resp.ContentLength, 10))
-	}
+	c.Header("Content-Length", strconv.Itoa(len(body)))
 	if strings.TrimSpace(c.Writer.Header().Get("Content-Type")) == "" {
 		c.Header("Content-Type", "application/octet-stream")
 	}
 	c.Status(resp.StatusCode)
 	MarkResponseCommitted(c)
-	_, err := io.Copy(c.Writer, resp.Body)
-	return err
+	_, err = c.Writer.Write(body)
+	mediaType := strings.TrimSpace(c.Writer.Header().Get("Content-Type"))
+	return body, mediaType, err
 }
 
 func rewriteGrokMediaVideoContentURLs(body []byte, requestID, proxyURL string) []byte {

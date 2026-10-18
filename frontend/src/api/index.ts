@@ -12,7 +12,7 @@ export { authAPI, isTotp2FARequired, type LoginResponse } from './auth'
 // User APIs
 export { keysAPI } from './keys'
 export { usageAPI } from './usage'
-export { userAPI } from './user'
+export { userAPI, type ImageHistoryImage, type ImageHistoryItem, type ImageHistoryResponse } from './user'
 export { redeemAPI, type RedeemHistoryItem } from './redeem'
 export { paymentAPI } from './payment'
 export { userGroupsAPI } from './groups'
