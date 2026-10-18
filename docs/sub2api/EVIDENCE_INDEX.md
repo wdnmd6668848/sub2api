@@ -87,6 +87,8 @@ git diff --name-status v0.2.13..v0.2.17 -- backend/migrations
 
 候选目录：`.studio-work/upgrade-v0.2.17`
 
+- 候选实际 HEAD：`2e6f2374a7eb530dcbe27ec6929799a5abed42e6`（之后若有新提交，以 `git rev-parse HEAD` 为准）。
+
 - 分支：`upgrade/v0.2.17-custom`。
 - 官方基础：`060d0160417782cd962a0c7f460f6cd4565d4916`。
 - 前端类型检查、i18n 测试、生产构建通过。
