@@ -104,7 +104,7 @@ git diff --name-status v0.2.13..v0.2.17 -- backend/migrations
 ## 候选版本锚点
 
 - 测试标签：`candidate-v0.2.17-20261019`。
-- 测试标签提交：`d9878865d382e63fa441435b4781ac3aeb9a7e35`。
+- 测试标签提交：`d9878865d382e63fa441435b4781ac3aeb9a7e35`（后续文档提交不改变代码）。
 - 分支 `upgrade/v0.2.17-custom` 的 HEAD 可能继续包含文档提交；生产候选构建应优先使用测试标签或记录实际 HEAD。
 
 ## 待补强证据
