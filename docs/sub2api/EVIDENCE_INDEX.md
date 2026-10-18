@@ -93,8 +93,6 @@ git diff --name-status v0.2.13..v0.2.17 -- backend/migrations
 - 后续如更新候选，以 `git -C .studio-work/upgrade-v0.2.17 rev-parse HEAD` 为准。
 
 - 候选实际 HEAD：以 `git -C .studio-work/upgrade-v0.2.17 rev-parse HEAD` 为准。
-
-- 分支：`upgrade/v0.2.17-custom`。
 - 官方基础：`060d0160417782cd962a0c7f460f6cd4565d4916`。
 - 前端类型检查、i18n 测试、生产构建通过。
 - 前端设置相关测试 61/61 通过。
@@ -110,7 +108,6 @@ git diff --name-status v0.2.13..v0.2.17 -- backend/migrations
 - 启动 Docker daemon 或在服务器构建候选镜像。
 - 真实用户级生成、历史、视频、账号恢复测试。
 - 可信主机基线与生产切换。
-
 - 候选构建的镜像 ID 与 `COMMIT` 构建参数。
 - 候选 Go 测试、前端类型/i18n 检查、`vite build`、Docker build 原始输出。
 - PostgreSQL dump 大小与 SHA-256。
