@@ -20,7 +20,7 @@
 - 构建产物包含：生图工作台、视频工作台、创作画布、商品换背景、继续改这张、服务器每位用户仅保留最近 2 个视频。
 - 前端设置相关测试 4 个文件、61/61 通过。
 - 严格候选审计（`REQUIRE_REPLAY_EVIDENCE=true`）退出码 0。
-- 审计报告：`candidate-audit-20261019.txt`，6837 bytes，SHA-256 `575148AA78D0B203AFFD75B72EAF03E6C379EC097ACAD0B914C147B2404852F9`。
+- 审计报告：`candidate-audit-20261019.txt`，6948 bytes，SHA-256 `37BFD20C49C1B012A2B17D983E2B2F1ED0CEF116C85385D2D019D1094E96F8CD`。
 
 ## 仍未通过 / 不能宣称完成
 
