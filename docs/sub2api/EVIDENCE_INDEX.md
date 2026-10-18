@@ -126,4 +126,4 @@ git diff --name-status v0.2.13..v0.2.17 -- backend/migrations
 
 ## 结果状态
 
-生产升级尚未执行；阻塞项是缺少可信服务器会话和实时基线。已完成的产物与验证见 `UPGRADE_READINESS_20261019.md`。
+本地盘点、文档、manifest、skill 和 v0.2.17 候选已完成到“前端通过、后端/镜像/生产待验证”。生产升级尚未执行；阻塞项是缺少可信服务器会话、Go/Docker 验证和生产基线。已完成的产物与验证见 `UPGRADE_READINESS_20261019.md`。
