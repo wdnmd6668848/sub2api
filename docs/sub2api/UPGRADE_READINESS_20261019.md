@@ -70,7 +70,7 @@
 
 ## 本地候选进展
 
-已在独立 worktree `.studio-work/upgrade-v0.2.17` 建立并提交 `upgrade/v0.2.17-custom` 候选；当前 HEAD `840bac1c2b9746b7b7f371ca465f3d3de4ce490e`。前端 `vue-tsc`、i18n 完整性、生产构建和相关设置测试 61/61 均通过；严格静态审计也通过。候选详细证据见 `CANDIDATE_VERIFICATION_20261019.md`。
+已在独立 worktree `.studio-work/upgrade-v0.2.17` 建立并提交 `upgrade/v0.2.17-custom` 候选；当前 HEAD 以 `git -C .studio-work/upgrade-v0.2.17 rev-parse HEAD` 为准。前端 `vue-tsc`、i18n 完整性、生产构建和相关设置测试 61/61 均通过；严格静态审计也通过。候选详细证据见 `CANDIDATE_VERIFICATION_20261019.md`。
 
 仍未运行 Go 测试/编译和 Docker 构建，也未做真实工作台功能测试。生产切换仍未发生。
 
