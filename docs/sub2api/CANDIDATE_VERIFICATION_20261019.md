@@ -10,7 +10,6 @@
 
 候选代码提交：`b05006826589980dfdf050f8d7fbd235fd164a00`。完整候选 HEAD 以 worktree 当前 `git rev-parse HEAD` 为准。
 
-
 ## 已通过
 
 - 干净官方 tag worktree 建立成功。
