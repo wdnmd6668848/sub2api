@@ -74,7 +74,7 @@
     "conflict_risk": "高",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19 candidate static: settings/UI/service present; vue-tsc/i18n/build pass; HIGH RISK openai_images.go 309+/234-; Go compile/tests pending"
+    "replay_evidence": "2026-10-19: cmd/server build + internal/service + internal/handler + serial go test ./... passed; model priority static anchors present; runtime model switch pending"
   },
   {
     "id": "image-presets",
@@ -128,7 +128,7 @@
     "conflict_risk": "高",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19 candidate static: handler, limit 10, routes present; frontend build pass; Go tests pending"
+    "replay_evidence": "2026-10-19: cmd/server build + full serial Go test suite passed; image history tests and frontend build passed"
   },
   {
     "id": "image-canvas",
@@ -277,7 +277,7 @@
     "conflict_risk": "高",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19 candidate static: cache limit 2 and Grok wiring present; frontend build pass; Go tests/eviction pending"
+    "replay_evidence": "2026-10-19: cmd/server build + full serial Go test suite passed; video cache limit 2/wiring tests passed"
   },
   {
     "id": "strict-image-group",
@@ -299,7 +299,7 @@
     "conflict_risk": "高",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19 candidate static: strict group name + allow flag present; Go runtime pending"
+    "replay_evidence": "2026-10-19: strict group policy tests updated and full serial Go suite passed; runtime 403 pending"
   },
   {
     "id": "video-group-bypass",
@@ -321,7 +321,7 @@
     "conflict_risk": "高",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19 candidate static: video create bypass merged; Go runtime pending"
+    "replay_evidence": "2026-10-19: Grok video bypass source and full Go suite passed; runtime video task pending"
   },
   {
     "id": "account-recovery-schedulable",
@@ -344,7 +344,7 @@
     "conflict_risk": "中",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19 candidate static: ClearError and recovery reopen schedulable; Go runtime pending"
+    "replay_evidence": "2026-10-19: ClearError/recovery patched; full serial Go suite passed; runtime test pending"
   },
   {
     "id": "i18n-modules",
@@ -403,7 +403,7 @@
       "commit 26d9e2c20:deploy/Caddyfile",
       "docs/sub2api/EVIDENCE_INDEX.md"
     ],
-    "replay_evidence": "2026-10-19 public only: live routes/CSP 200 and Caddy proxy observed; production Caddy file SHA and validate pending verified SSH baseline"
+    "replay_evidence": "2026-10-19 public only: routes/CSP/Caddy proxy reachable; file SHA and validate pending server baseline"
   },
   {
     "id": "low-memory-build",
@@ -428,7 +428,7 @@
     "conflict_risk": "中",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19 candidate: vue-tsc/i18n/vite build pass; Docker image build pending because local daemon unavailable"
+    "replay_evidence": "2026-10-19: vue-tsc/i18n/vite build and full Go suite passed; Docker image build attempted but Alpine apk I/O errors on Windows; server build pending"
   },
   {
     "id": "upstream-image-failover",
@@ -484,7 +484,7 @@
     "evidence_paths": [
       "docs/sub2api/CUSTOMIZATION_AUDIT_20261019.md"
     ],
-    "replay_evidence": "2026-10-19 candidate: upstream platform/limit logic restored; shared UI/i18n conflicts resolved; Go/migration tests pending"
+    "replay_evidence": "2026-10-19: full serial go test ./... passed; upstream platform/limit and UI/i18n changes retained; production migrations pending"
   },
   {
     "id": "prod-caddy-source-correction",
@@ -511,6 +511,6 @@
       "docs/sub2api/CUSTOMIZATION_AUDIT_20261019.md",
       "commit 26d9e2c20:deploy/Caddyfile"
     ],
-    "replay_evidence": "2026-10-19 public only: local deploy/Caddyfile not trusted; production file SHA and host identity pending"
+    "replay_evidence": "2026-10-19 public only: production Caddy file and host identity pending"
   }
 ]
