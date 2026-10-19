@@ -39,13 +39,22 @@
 ## 仍未通过 / 不能宣称完成
 
 - 本机已使用隔离 Go 1.27.2 跑通 `cmd/server` 编译、`internal/service` 和 `internal/handler` 全包测试。
-- 全仓并行测试受 Windows 内存限制；串行全仓仍有 repository 备份测试因缺少 `sh`/`pg_dump` 失败，其他已跑包通过。
+- 并行全仓测试受 Windows 内存限制；加入 Git 自带 `sh` 后，串行 `go test ./... -p 1` 完整通过。
 - 仍未运行 `go vet ./...`。
-- 本机 Docker daemon 未启动，未构建候选镜像、未做容器内嵌资源检查。
+- 本机 Docker daemon 已启动并完成实际构建尝试，但 Windows Docker Desktop 的 Alpine `apk` 解包反复出现 I/O error；候选镜像尚未构建成功，容器内嵌资源检查未完成。
+- Dockerfile 已增加可选 `ALPINE_MIRROR` 构建参数，并在本地使用镜像源重试；源码编译/测试不依赖该参数。
 - 生图模型优先链对 `v0.2.17` 的 `openai_images.go` 是高风险合并（309 行新增、234 行删除）；已通过编译和 service 测试，仍需真实模型切换与镜像内验证。
-- 图片历史、视频缓存、账号恢复、严格分组与视频绕过均需 Go 测试和运行时验证。
+- 图片历史、视频缓存、账号恢复、严格分组与视频绕过已通过 Go 单元测试；仍需真实用户级运行时验证。
 - 没有可信 SSH 主机级基线，不能确认线上源码 HEAD、镜像 ID、迁移状态、Caddy 文件或闲鱼边界。
 - 因此未创建生产数据库备份、未切换生产容器、未执行线上硬验收。
+
+
+## 本地 Docker 构建记录
+
+- BuildKit + Docker Hub frontend：在拉取 `docker/dockerfile:1.7` 时超时，已通过移除本地 Dockerfile 的 syntax frontend 依赖规避。
+- 使用已拉取的 Node 24 Alpine、Postgres 18 Alpine、Alpine 3.21 与 Go 1.27.2 Alpine 基础层构建。
+- 前端构建阶段成功；运行层依赖安装曾成功；Go 构建层 Alpine 包解包多次出现 transient I/O error。
+- 结论：源码层已通过，镜像构建需要换到服务器或更稳定的 Docker 存储环境重跑，不能把 Windows 本地失败当作代码通过或失败。
 
 ## 下一步服务器门禁
 

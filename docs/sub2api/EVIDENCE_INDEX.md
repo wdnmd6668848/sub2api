@@ -106,18 +106,17 @@ git diff --name-status v0.2.13..v0.2.17 -- backend/migrations
 - 测试标签创建时间可用 `git log -1 --format=%ad --date=iso-strict candidate-v0.2.17-20261019` 复核。
 
 - 测试标签：`candidate-v0.2.17-20261019`。
-- 测试标签提交：`30d4c8710c850b5ce2ab6faa6fda876924b234c6`。
+- 测试标签提交：以 `git rev-parse candidate-v0.2.17-20261019` 为准。
 - 分支 HEAD 可继续更新文档；构建代码应固定使用该测试标签或记录实际构建 HEAD。
 - 分支 `upgrade/v0.2.17-custom` 的 HEAD 可能继续包含文档提交；生产候选构建应优先使用测试标签或记录实际 HEAD。
 
 ## 待补强证据
 
-- 在具备 Go 工具链的服务器上运行后端测试与编译。
 - 启动 Docker daemon 或在服务器构建候选镜像。
 - 真实用户级生成、历史、视频、账号恢复测试。
 - 可信主机基线与生产切换。
 - 候选构建的镜像 ID 与 `COMMIT` 构建参数。
-- 候选 Go 测试、前端类型/i18n 检查、`vite build`、Docker build 原始输出。
+- 候选 Docker build 原始输出与镜像 ID。
 - PostgreSQL dump 大小与 SHA-256。
 - 生产 schema migration 实际结果。
 - Caddy 与 Compose 的生产文件校验和。
@@ -126,4 +125,4 @@ git diff --name-status v0.2.13..v0.2.17 -- backend/migrations
 
 ## 结果状态
 
-本地盘点、文档、manifest、skill 和 v0.2.17 候选已完成到“前端通过、后端/镜像/生产待验证”。生产升级尚未执行；阻塞项是缺少可信服务器会话、Go/Docker 验证和生产基线。已完成的产物与验证见 `UPGRADE_READINESS_20261019.md`。
+本地盘点、文档、manifest、skill 和 v0.2.17 候选已完成到“前端与后端测试通过、镜像/生产待验证”。生产升级尚未执行；阻塞项是缺少可信服务器会话、Go/Docker 验证和生产基线。已完成的产物与验证见 `UPGRADE_READINESS_20261019.md`。
