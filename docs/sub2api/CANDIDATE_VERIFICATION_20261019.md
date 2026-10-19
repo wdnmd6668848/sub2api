@@ -33,7 +33,7 @@
 - `go test ./internal/service -count=1` 全包通过。
 - `go test ./internal/handler -count=1` 全包通过，耗时约 43 秒。
 - 严格分组策略相关的上游测试已更新为显式使用 `生图专用-GPT-image2` 分组。
-- `go vet ./internal/service ./internal/handler ./internal/config ./internal/server/routes ./internal/repository` 通过。
+- `go vet ./...` 全仓通过。
 - 严格候选审计（`REQUIRE_REPLAY_EVIDENCE=true`）退出码 0。
 - 审计报告：`candidate-audit-20261019.txt`，6948 bytes，SHA-256 `37BFD20C49C1B012A2B17D983E2B2F1ED0CEF116C85385D2D019D1094E96F8CD`。
 
@@ -41,7 +41,7 @@
 
 - 本机已使用隔离 Go 1.27.2 跑通 `cmd/server` 编译、`internal/service` 和 `internal/handler` 全包测试。
 - 并行全仓测试受 Windows 内存限制；加入 Git 自带 `sh` 后，串行 `go test ./... -p 1` 完整通过。
-- 相关关键包的 `go vet` 已通过；尚未运行全仓 `go vet ./...`。
+- 全仓 `go vet ./...` 已通过。
 - 本机 Docker daemon 已启动并完成实际构建尝试，但 Windows Docker Desktop 的 Alpine `apk` 解包反复出现 I/O error；候选镜像尚未构建成功，容器内嵌资源检查未完成。
 - Dockerfile 已增加可选 `ALPINE_MIRROR` 构建参数，并在本地使用镜像源重试；源码编译/测试不依赖该参数。
 - 生图模型优先链对 `v0.2.17` 的 `openai_images.go` 是高风险合并（309 行新增、234 行删除）；已通过编译和 service 测试，仍需真实模型切换与镜像内验证。
