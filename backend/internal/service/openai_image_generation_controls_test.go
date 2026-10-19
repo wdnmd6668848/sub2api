@@ -801,6 +801,13 @@ func TestHandleStreamingResponse_CyberPolicyCapturesRealUpstreamTokens(t *testin
 	require.Equal(t, 7, mark.UpstreamOutTok)
 }
 
+func imageGenerationGroupNameForTest(enabled bool) string {
+	if !enabled {
+		return "普通分组"
+	}
+	return "生图专用-GPT-image2"
+}
+
 func newOpenAIImageGenerationControlTestService(upstream *httpUpstreamRecorder) *OpenAIGatewayService {
 	cfg := &config.Config{}
 	return &OpenAIGatewayService{
@@ -835,7 +842,7 @@ func newOpenAIImageGenerationControlTestContext(allowImages bool, userAgent stri
 		GroupID: &groupID,
 		Group: &Group{
 			ID:                   groupID,
-			AllowImageGeneration: allowImages,
+			Name: imageGenerationGroupNameForTest(allowImages), AllowImageGeneration: allowImages,
 			RateMultiplier:       1,
 			ImageRateMultiplier:  1,
 		},

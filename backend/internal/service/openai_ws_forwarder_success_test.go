@@ -214,6 +214,7 @@ func TestOpenAIGatewayService_Forward_WSv2_UsesPatchedBodyAfterValidationDecode(
 	rec := httptest.NewRecorder()
 	c, _ := gin.CreateTestContext(rec)
 	c.Request = httptest.NewRequest(http.MethodPost, "/openai/v1/responses", nil)
+	c.Set("api_key", &APIKey{Group: &Group{Name: "生图专用-GPT-image2", AllowImageGeneration: true}})
 	c.Request.Header.Set("User-Agent", "unit-test-agent/1.0")
 
 	cfg := &config.Config{}
@@ -322,7 +323,7 @@ func TestOpenAIGatewayService_Forward_WSv2_ImageGenerationCountsOutputs(t *testi
 		GroupID: &groupID,
 		Group: &Group{
 			ID:                   groupID,
-			AllowImageGeneration: true,
+			Name: "生图专用-GPT-image2", AllowImageGeneration: true,
 		},
 	})
 

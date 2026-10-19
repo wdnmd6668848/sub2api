@@ -666,7 +666,7 @@ func TestOpenAIGatewayService_ProxyResponsesWebSocketFromClient_CodexImageBridge
 		GroupID: &groupID,
 		Group: &Group{
 			ID:                   groupID,
-			AllowImageGeneration: true,
+			Name: "生图专用-GPT-image2", AllowImageGeneration: true,
 		},
 	}
 	account := &Account{
