@@ -54,7 +54,8 @@
 
 - BuildKit + Docker Hub frontend：在拉取 `docker/dockerfile:1.7` 时超时，已通过移除本地 Dockerfile 的 syntax frontend 依赖规避。
 - 使用已拉取的 Node 24 Alpine、Postgres 18 Alpine、Alpine 3.21 与 Go 1.27.2 Alpine 基础层构建。
-- 前端构建阶段成功；运行层依赖安装曾成功；Go 构建层 Alpine 包解包多次出现 transient I/O error。
+- 前端构建阶段成功；运行层依赖安装成功；清理 BuildKit 缓存后，Go 构建层 Alpine 依赖安装成功并下载 Go modules。
+- 最终 Go release 编译阶段 Docker Desktop daemon 异常退出（Windows 进程退出码 1073807364），未生成可用镜像。
 - 结论：源码层已通过，镜像构建需要换到服务器或更稳定的 Docker 存储环境重跑，不能把 Windows 本地失败当作代码通过或失败。
 
 ## 下一步服务器门禁
