@@ -99,6 +99,7 @@ git diff --name-status v0.2.13..v0.2.17 -- backend/migrations
 - `go test ./... -p 1` 与 `go vet ./...` 已通过。
 - 严格审计报告：`candidate-audit-20261019.txt`，6948 bytes，SHA-256 `37BFD20C49C1B012A2B17D983E2B2F1ED0CEF116C85385D2D019D1094E96F8CD`。
 - 构建产物指纹见 `CANDIDATE_VERIFICATION_20261019.md` 的 `构建产物指纹`。
+- Linux md64 release 二进制已通过 go version -m 架构/commit/embed 检查，并包含全部定制资源；SHA-256 见候选报告。
 
 详情：`CANDIDATE_VERIFICATION_20261019.md`。
 
