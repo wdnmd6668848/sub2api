@@ -62,7 +62,7 @@ func TestAsyncImageHandlerSubmitAndPoll(t *testing.T) {
 			ID:      9,
 			UserID:  7,
 			GroupID: &groupID,
-			Group:   &service.Group{ID: groupID, Platform: service.PlatformOpenAI, AllowImageGeneration: true},
+			Group:   &service.Group{ID: groupID, Name: "生图专用-GPT-image2", Platform: service.PlatformOpenAI, AllowImageGeneration: true},
 		})
 		c.Next()
 	})
