@@ -50,6 +50,7 @@
 - 图片历史、视频缓存、账号恢复、严格分组与视频绕过已通过 Go 单元测试；仍需真实用户级运行时验证。
 - 没有可信 SSH 主机级基线，不能确认线上源码 HEAD、镜像 ID、迁移状态、Caddy 文件或闲鱼边界。
 - 因此未创建生产数据库备份、未切换生产容器、未执行线上硬验收。
+
 ## 本地 Docker 构建记录
 
 - BuildKit + Docker Hub frontend：在拉取 `docker/dockerfile:1.7` 时超时，已通过移除本地 Dockerfile 的 syntax frontend 依赖规避。
@@ -57,6 +58,7 @@
 - 前端构建阶段成功；运行层依赖安装成功；清理 BuildKit 缓存后，Go 构建层 Alpine 依赖安装成功并下载 Go modules。
 - 最终 Go release 编译阶段 Docker Desktop daemon 异常退出（Windows 进程退出码 1073807364），未生成可用镜像。
 - 结论：源码层已通过，镜像构建需要换到服务器或更稳定的 Docker 存储环境重跑，不能把 Windows 本地失败当作代码通过或失败。
+
 ## 下一步服务器门禁
 
 1. 用服务器上的 Go/Docker 环境构建此候选。
