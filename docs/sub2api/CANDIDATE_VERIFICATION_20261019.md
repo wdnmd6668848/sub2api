@@ -33,7 +33,7 @@
 - `go test ./internal/service -count=1` 全包通过。
 - `go test ./internal/handler -count=1` 全包通过，耗时约 43 秒。
 - Linux release 交叉编译成功：`GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -tags embed`；二进制 123,957,408 bytes，SHA-256 `E26249A281A58FF81C32545447210180490609AF294A16B01316632800E38412`。
-- `go version -m` 确认 `go1.27.2`、`GOOS=linux`、`GOARCH=amd64`、`-tags=embed` 和候选 commit；二进制内嵌资源包含全部 7 个关键定制锚点。
+- `go version -m` 确认 `go1.27.2`、`GOOS=linux`、`GOARCH=amd64`、`-tags=embed`；记录 `vcs.revision=0183d895d0b02c631a39a2d5390add23c71d2eee`、`vcs.modified=false`，该提交是二进制代码基线，后续提交只改文档。二进制内嵌资源包含全部 7 个关键定制锚点。
 - 严格分组策略相关的上游测试已更新为显式使用 `生图专用-GPT-image2` 分组。
 - `go vet ./...` 全仓通过。
 - 严格候选审计（`REQUIRE_REPLAY_EVIDENCE=true`）退出码 0。
