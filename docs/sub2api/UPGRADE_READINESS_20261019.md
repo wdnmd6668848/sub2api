@@ -70,7 +70,7 @@
 
 ## 本地候选进展
 
-已在独立 worktree `.studio-work/upgrade-v0.2.17` 建立并提交 `upgrade/v0.2.17-custom` 候选；测试过的候选标签 `candidate-v0.2.17-20261019` 指向 `09d489953cda787e31980f181805b6193fe6ee7f`；分支 HEAD 可能包含后续文档提交。前端 `vue-tsc`、i18n 完整性、生产构建、相关设置测试 61/61、Go `cmd/server` 编译、`internal/service` / `internal/handler` 全包测试及串行 `go test ./...` 均通过；严格静态审计也通过。镜像构建、真实功能和可信生产门禁仍未通过。候选详细证据见 `CANDIDATE_VERIFICATION_20261019.md`。
+已在独立 worktree `.studio-work/upgrade-v0.2.17` 建立并提交 `upgrade/v0.2.17-custom` 候选；测试过的候选标签 `candidate-v0.2.17-20261019` 指向 `0183d895d0b02c631a39a2d5390add23c71d2eee`；分支 HEAD 可能包含后续文档提交。前端 `vue-tsc`、i18n 完整性、生产构建、相关设置测试 61/61、Go `cmd/server` 编译、`internal/service` / `internal/handler` 全包测试及串行 `go test ./...` 均通过；严格静态审计也通过。Linux 发布二进制已交叉编译并核验；镜像构建、真实功能和可信生产门禁仍未通过。候选详细证据见 `CANDIDATE_VERIFICATION_20261019.md`。
 
 Go 测试/编译与全仓 `go vet` 已完成；本机 Docker 在最终链接阶段崩溃，镜像构建仍未通过，也未做真实工作台功能测试。本机再次复核没有新增 SSH 私钥；现有 `known_hosts` 只证明历史主机记录。生产切换仍未发生。
 
