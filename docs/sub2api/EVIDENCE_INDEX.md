@@ -106,7 +106,7 @@ git diff --name-status v0.2.13..v0.2.17 -- backend/migrations
 - 测试标签创建时间可用 `git log -1 --format=%ad --date=iso-strict candidate-v0.2.17-20261019` 复核。
 
 - 测试标签：`candidate-v0.2.17-20261019`。
-- 测试标签提交：`a0f9a9f93e0ab633c2738d08742ef92f6f873d27`。
+- 测试标签提交：`4bd09d94ec6fa44d01bff8e8d07974217cfaf2c1`。
 - 分支 HEAD 可继续更新文档；构建代码应固定使用该测试标签或记录实际构建 HEAD。
 - 分支 `upgrade/v0.2.17-custom` 的 HEAD 可能继续包含文档提交；生产候选构建应优先使用测试标签或记录实际 HEAD。
 
