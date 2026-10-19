@@ -22,14 +22,26 @@ EOF
   exit 2
 fi
 
-if [[ ! -d "$DIST_DIR" ]]; then
+failures=0
+tmp_dir="$(mktemp -d)"
+trap 'rm -rf "$tmp_dir"' EXIT
+
+if [[ "$DIST_DIR" == docker:* ]]; then
+  DIST_IMAGE="${DIST_DIR#docker:}"
+  DIST_DIR="$tmp_dir/dist"
+  mkdir -p "$DIST_DIR"
+  cid="$(docker create "$DIST_IMAGE")"
+  if ! docker cp "$cid:/app/backend/internal/web/dist/." "$DIST_DIR" >/dev/null 2>&1; then
+    docker rm "$cid" >/dev/null 2>&1 || true
+    printf "[FAIL] cannot extract embedded dist from image: %s\n" "$DIST_IMAGE"
+    exit 1
+  fi
+  docker rm "$cid" >/dev/null 2>&1 || true
+elif [[ ! -d "$DIST_DIR" ]]; then
   printf '[FAIL] candidate dist directory not found: %s\n' "$DIST_DIR"
   exit 1
 fi
 
-failures=0
-tmp_dir="$(mktemp -d)"
-trap 'rm -rf "$tmp_dir"' EXIT
 
 section() {
   printf '\n== %s ==\n' "$1"
@@ -81,11 +93,11 @@ if docker inspect "$DB_CONTAINER" >/dev/null 2>&1; then
   db_user="$(docker exec "$DB_CONTAINER" printenv POSTGRES_USER 2>/dev/null || true)"
   db_name="$(docker exec "$DB_CONTAINER" printenv POSTGRES_DB 2>/dev/null || true)"
   if [[ -n "$db_user" && -n "$db_name" ]]; then
-    migration_output="$(docker exec "$DB_CONTAINER" psql -U "$db_user" -d "$db_name" -Atc "select version from schema_migrations order by version;" 2>/dev/null || true)"
+    migration_output="$(docker exec "$DB_CONTAINER" psql -U "$db_user" -d "$db_name" -Atc "select filename from schema_migrations order by applied_at;" 2>/dev/null || true)"
     printf "%s\n" "$migration_output" | tail -10
     IFS="," read -ra expected_migrations <<<"$EXPECTED_DB_MIGRATIONS"
     for migration in "${expected_migrations[@]}"; do
-      if grep -Fxq "$migration" <<<"$migration_output"; then
+      if grep -Eq "(^|[^0-9])${migration}([^0-9]|$)" <<<"$migration_output"; then
         ok "database migration present: $migration"
       else
         fail "database migration missing: $migration"
