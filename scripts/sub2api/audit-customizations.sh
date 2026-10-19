@@ -16,8 +16,8 @@ if [[ ! -f "$MANIFEST" ]]; then
   printf "[FAIL] manifest missing: %s\n" "$MANIFEST" >&2
   exit 1
 fi
-if ! command -v git >/dev/null 2>&1 || ! command -v node >/dev/null 2>&1; then
-  printf "[FAIL] git and node are required\n" >&2
+if ! command -v git >/dev/null 2>&1; then
+  printf "[FAIL] git is required\n" >&2
   exit 1
 fi
 
@@ -55,13 +55,27 @@ if [[ -n "$(git -C "$SOURCE_ROOT" status --porcelain --untracked-files=no)" ]]; 
   note "tracked working-tree changes present; candidate must be committed and recorded before production switch"
 fi
 
+if ! command -v node >/dev/null 2>&1 && ! command -v python3 >/dev/null 2>&1; then
+  printf "[FAIL] node or python3 is required for manifest parsing\n" >&2
+  exit 1
+fi
+manifest_json(){
+  if command -v node >/dev/null 2>&1; then
+    node -e "$1" "$MANIFEST"
+  elif command -v python3 >/dev/null 2>&1; then
+    python3 -c "$2" "$MANIFEST"
+  else
+    return 1
+  fi
+}
+
 section "Manifest"
-mapfile -t required_ids < <(node -e "const a=require(process.argv[1]);for(const x of a)if([\"local_required\",\"deployment_required\"].includes(x.status))console.log(x.id)" "$MANIFEST")
-mapfile -t source_paths < <(node -e "const a=require(process.argv[1]);for(const x of a)for(const p of (x.source_paths||[]))console.log(p)" "$MANIFEST")
+mapfile -t required_ids < <(manifest_json "const a=require(process.argv[1]);for(const x of a)if([\"local_required\",\"deployment_required\"].includes(x.status))console.log(x.id)" "import json,sys; a=json.load(open(sys.argv[1])); print(chr(10).join(x[\"id\"] for x in a if x.get(\"status\") in (\"local_required\",\"deployment_required\")))")
+mapfile -t source_paths < <(manifest_json "const a=require(process.argv[1]);for(const x of a)for(const p of (x.source_paths||[]))console.log(p)" "import json,sys; a=json.load(open(sys.argv[1])); print(chr(10).join(p for x in a for p in (x.get(\"source_paths\") or [])))")
 note "required behavior entries: ${#required_ids[@]}"
 note "source paths to inspect: ${#source_paths[@]}"
 for id in "${required_ids[@]}"; do ok "manifest behavior declared: $id"; done
-unresolved="$(node -e "const a=require(process.argv[1]);const r=a.filter(x=>[\"local_required\",\"deployment_required\",\"upgrade_gate\",\"deployment_gate\"].includes(x.status)&&!x.replay_evidence);if(r.length)console.log(r.map(x=>x.id).join(\", \"));" "$MANIFEST")"
+unresolved="$(manifest_json "const a=require(process.argv[1]);const r=a.filter(x=>[\"local_required\",\"deployment_required\",\"upgrade_gate\",\"deployment_gate\"].includes(x.status)&&!x.replay_evidence);if(r.length)console.log(r.map(x=>x.id).join(\", \"));" "import json,sys; a=json.load(open(sys.argv[1])); r=[x[\"id\"] for x in a if x.get(\"status\") in (\"local_required\",\"deployment_required\",\"upgrade_gate\",\"deployment_gate\") and not x.get(\"replay_evidence\")]; print(\", \".join(r))")"
 if [[ -n "$unresolved" ]]; then note "pending replay evidence: $unresolved"; fi
 manifest_count="${#required_ids[@]}"
 if (( manifest_count < 10 )); then fail "manifest unexpectedly small: $manifest_count required entries"; else ok "manifest required-entry count: $manifest_count"; fi
