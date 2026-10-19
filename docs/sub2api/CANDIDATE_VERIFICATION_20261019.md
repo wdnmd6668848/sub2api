@@ -29,14 +29,18 @@
 - `pnpm exec vite build` 通过。
 - 构建产物包含：生图工作台、视频工作台、创作画布、商品换背景、继续改这张、服务器每位用户仅保留最近 2 个视频。
 - 前端设置相关测试 4 个文件、61/61 通过。
+- 使用 Go `go1.27.2 windows/amd64`：`go build -o %TEMP%\sub2api-server-v0217.exe ./cmd/server` 通过。
+- `go test ./internal/service -count=1` 全包通过，耗时约 142 秒。
+- 严格分组策略相关的上游测试已更新为显式使用 `生图专用-GPT-image2` 分组。
 - 严格候选审计（`REQUIRE_REPLAY_EVIDENCE=true`）退出码 0。
 - 审计报告：`candidate-audit-20261019.txt`，6948 bytes，SHA-256 `37BFD20C49C1B012A2B17D983E2B2F1ED0CEF116C85385D2D019D1094E96F8CD`。
 
 ## 仍未通过 / 不能宣称完成
 
-- 本机没有 Go 工具链，未运行后端 `go test` / `go build`。
+- 本机已使用隔离 Go 1.27.2 跑通 `cmd/server` 编译和 `internal/service` 全包测试。
+- 仍未运行全仓 `go test ./...` 和 `go vet ./...`。
 - 本机 Docker daemon 未启动，未构建候选镜像、未做容器内嵌资源检查。
-- 生图模型优先链对 `v0.2.17` 的 `openai_images.go` 是高风险合并（309 行新增、234 行删除），必须先通过 Go 编译、聚焦网关测试和真实模型切换验证。
+- 生图模型优先链对 `v0.2.17` 的 `openai_images.go` 是高风险合并（309 行新增、234 行删除）；已通过编译和 service 测试，仍需真实模型切换与镜像内验证。
 - 图片历史、视频缓存、账号恢复、严格分组与视频绕过均需 Go 测试和运行时验证。
 - 没有可信 SSH 主机级基线，不能确认线上源码 HEAD、镜像 ID、迁移状态、Caddy 文件或闲鱼边界。
 - 因此未创建生产数据库备份、未切换生产容器、未执行线上硬验收。
