@@ -25,6 +25,8 @@ git switch -c upgrade/v0.2.17-custom
 
 应用镜像的 Caddyfile 应与生产部署配置分开：本项目历史 Caddyfile 可能不是服务器真实文件，不能作为生产切换的自动来源。
 
+隔离候选容器时不得复用生产 Compose 项目和服务身份。必须设置唯一 `container_name`，不发布端口，并使用唯一名称清理。绝对不要用 `docker compose down` 做候选验证；共享服务名时它可能连带删除生产 `sub2api` 容器。
+
 ## 3. 文件处理矩阵
 
 | 类型 | 做法 | 验证 |

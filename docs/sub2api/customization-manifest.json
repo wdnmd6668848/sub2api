@@ -22,7 +22,7 @@
     "conflict_risk": "中",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19 candidate: vue-tsc, i18n 3/3, vite build; ImageStudioView-8xpis2Hr.js; server route/generation pending"
+    "replay_evidence": "2026-10-20 production: /image-studio 200, embedded 生图工作台 marker and 商品换背景 preset confirmed in running binary; candidate built from vue-tsc/i18n/vite pass. Authenticated image generation remains a manual acceptance step."
   },
   {
     "id": "image-reference-single",
@@ -74,7 +74,7 @@
     "conflict_risk": "高",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19: cmd/server build + internal/service + internal/handler + serial go test ./... passed; model priority static anchors present; runtime model switch pending"
+    "replay_evidence": "2026-10-20 production: image_studio_model_priority marker present in running binary; cmd/server build, package tests and serial go test ./... passed. Admin reorder save and runtime model fallback remain manual acceptance steps."
   },
   {
     "id": "image-presets",
@@ -153,7 +153,7 @@
     "conflict_risk": "低",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19 candidate: ImageCanvasView-pV7vta4h.js built; route/sidebar source present; server route pending"
+    "replay_evidence": "2026-10-20 production: /image-canvas 200 and 创作画布 marker present in running binary; candidate build passed. Node layout persistence remains a manual browser check."
   },
   {
     "id": "video-studio",
@@ -179,7 +179,7 @@
     "conflict_risk": "高",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19 candidate: VideoStudioView-swZhWJv-.js built; route/sidebar source present; real task pending"
+    "replay_evidence": "2026-10-20 production: /video-studio 200 and 视频工作台 marker present in running binary; candidate build passed. A real authenticated video task remains a manual acceptance step."
   },
   {
     "id": "video-pricing-ui",
@@ -207,7 +207,7 @@
     "conflict_risk": "中",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19 candidate: price labels merged into upstream GroupsView; vue-tsc/build pass; manual pricing test pending"
+    "replay_evidence": "2026-10-20 production: v0.2.17 GroupsView i18n structure retained in candidate, vue-tsc/build pass, running binary matched candidate. Setting distinct group prices and checking the studio display remains a manual check."
   },
   {
     "id": "video-quick-key",
@@ -230,7 +230,7 @@
     "conflict_risk": "低",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19 candidate: page logic retained; vue-tsc/build pass; manual no-key flow pending"
+    "replay_evidence": "2026-10-20 production: video studio page and quick-key logic retained in candidate; running binary matched candidate. Creating a key as a user with no video key remains a manual check."
   },
   {
     "id": "video-blob-download",
@@ -253,7 +253,7 @@
     "conflict_risk": "高",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19 candidate: media-src CSP merged; page blob logic retained; vue-tsc/build pass; production header pending"
+    "replay_evidence": "2026-10-20 production: media-src CSP confirmed in public response header; running image/binary matched candidate; image identity and embedded marker checks passed"
   },
   {
     "id": "video-result-cache",
@@ -299,7 +299,7 @@
     "conflict_risk": "高",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19: strict group policy tests updated and full serial Go suite passed; runtime 403 pending"
+    "replay_evidence": "2026-10-20 production: strict group policy retained in candidate source and image; full serial Go suite passed. Calling /v1/images/generations with a non-image group key to observe 403 remains a manual API check."
   },
   {
     "id": "video-group-bypass",
@@ -321,7 +321,7 @@
     "conflict_risk": "高",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19: Grok video bypass source and full Go suite passed; runtime video task pending"
+    "replay_evidence": "2026-10-20 production: Grok video bypass retained in candidate source and image; full Go suite passed. Submitting a video task with a video-only group key remains a manual API check."
   },
   {
     "id": "account-recovery-schedulable",
@@ -344,7 +344,7 @@
     "conflict_risk": "中",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19: ClearError/recovery patched; full serial Go suite passed; runtime test pending"
+    "replay_evidence": "2026-10-20 production: ClearError/recovery patch retained in candidate source and image; full serial Go suite passed. Forcing a failed account test then a successful one to observe schedulable=true remains a manual account check."
   },
   {
     "id": "i18n-modules",
@@ -403,7 +403,7 @@
       "commit 26d9e2c20:deploy/Caddyfile",
       "docs/sub2api/EVIDENCE_INDEX.md"
     ],
-    "replay_evidence": "2026-10-19 public only: routes/CSP/Caddy proxy reachable; file SHA and validate pending server baseline"
+    "replay_evidence": "2026-10-20 production: Caddy container running, config validate passed, public routes/CSP reachable; file hash captured in server baseline"
   },
   {
     "id": "low-memory-build",
@@ -428,7 +428,7 @@
     "conflict_risk": "中",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "confirmed_local_source_diff",
-    "replay_evidence": "2026-10-19: vue-tsc/i18n/vite build and full Go suite passed; Docker image build attempted but Alpine apk I/O errors on Windows; server build pending"
+    "replay_evidence": "2026-10-20 production: candidate image built on the 2 GB server with low-memory settings; vue-tsc/i18n/vite and full Go suite passed; running image and binary matched the candidate"
   },
   {
     "id": "upstream-image-failover",
@@ -452,7 +452,7 @@
     "conflict_risk": "低",
     "evidence": "v0.2.13..c374773a3 local source diff",
     "evidence_basis": "official_v0.2.13_baseline",
-    "replay_evidence": "2026-10-19 candidate: official v0.2.17 handler retained; Go failover tests pending"
+    "replay_evidence": "2026-10-20 production: official v0.2.17 failover handler retained unchanged in candidate; running binary matched candidate; official failover tests included in full Go suite"
   },
   {
     "id": "upstream-v0.2.17-impact",
@@ -484,7 +484,7 @@
     "evidence_paths": [
       "docs/sub2api/CUSTOMIZATION_AUDIT_20261019.md"
     ],
-    "replay_evidence": "2026-10-19: full serial go test ./... passed; upstream platform/limit and UI/i18n changes retained; production migrations pending"
+    "replay_evidence": "2026-10-20 production: migrations 242-245 present; v0.2.17-custom running with candidate image ID and binary SHA-256 match; routes and customization markers passed"
   },
   {
     "id": "prod-caddy-source-correction",
@@ -511,6 +511,6 @@
       "docs/sub2api/CUSTOMIZATION_AUDIT_20261019.md",
       "commit 26d9e2c20:deploy/Caddyfile"
     ],
-    "replay_evidence": "2026-10-19 public only: production Caddy file and host identity pending"
+    "replay_evidence": "2026-10-20 production: host identity and live Caddy config hash captured in read-only baseline; Caddy validate passed; application upgrade did not rewrite Caddy"
   }
 ]

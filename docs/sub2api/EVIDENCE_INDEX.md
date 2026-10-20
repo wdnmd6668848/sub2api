@@ -51,9 +51,10 @@
 - `CANDIDATE_REPLAY_RUNBOOK.md`：候选 worktree 与重放操作。
 - `REPLAY_LEDGER_v0.2.17.md`：当前升级逐项决定表。
 - `DEPLOYMENT_AND_ROLLBACK.md`：部署与回滚边界。
-- `UPGRADE_READINESS_20261019.md`：当前 ready / blocked 状态。
+- `UPGRADE_READINESS_20261019.md`：历史准备阶段的 ready / blocked 记录。
 - `TAKEOVER_DRILL.md`：陌生 Agent 的只读接管演练。
-- `CANDIDATE_VERIFICATION_20261019.md`：v0.2.17 候选的已通过测试与未完成门禁。
+- `CANDIDATE_VERIFICATION_20261019.md`：v0.2.17 候选的历史测试记录。
+- `UPGRADE_RECORD_20261020.md`：本次生产升级的权威结果、备份和验收证据。
 - `SECRET_SAFE_ENV_HANDLING.md`：Compose/`.env` 的脱敏与键集合审计。
 
 这些文件的副本在 skill 的 `references/`，脚本副本在 `scripts/`；`check-package-sync.sh` 比较项目权威文件与 skill 副本。项目根的 `AGENTS.md` 仍规定任何升级前必须读取四份核心文件。
@@ -95,7 +96,7 @@ git diff --name-status v0.2.13..v0.2.17 -- backend/migrations
 - 前端类型检查、i18n 测试、生产构建通过。
 - 前端设置相关测试 61/61 通过。
 - 严格静态候选审计通过。
-- 尚未通过：Docker 镜像构建、真实工作台功能测试、生产主机基线与切换。
+- 生产状态：2026-10-20 已在服务器构建镜像、切换并硬验收通过；真实登录用户的生图、视频和账号恢复操作仍属单独的人工功能验收。
 - `go test ./... -p 1` 与 `go vet ./...` 已通过。
 - 严格审计报告：`candidate-audit-20261019.txt`，6948 bytes，SHA-256 `37BFD20C49C1B012A2B17D983E2B2F1ED0CEF116C85385D2D019D1094E96F8CD`。
 - 构建产物指纹见 `CANDIDATE_VERIFICATION_20261019.md` 的 `构建产物指纹`。
@@ -127,4 +128,4 @@ git diff --name-status v0.2.13..v0.2.17 -- backend/migrations
 
 ## 结果状态
 
-本地盘点、文档、manifest、skill 和 v0.2.17 候选已完成到“前端与后端测试通过、镜像/生产待验证”。生产升级尚未执行；阻塞项是缺少可信服务器会话、候选镜像构建验证和生产基线。已完成的产物与验证见 `UPGRADE_READINESS_20261019.md`。
+本地盘点、文档、manifest 和 skill 已完成；`v0.2.17-custom` 已于 2026-10-20 上线并通过硬验收。生产版本、镜像 ID、数据库备份、迁移、边界容器和回滚镜像证据见 `UPGRADE_RECORD_20261020.md`。`UPGRADE_READINESS_20261019.md` 只保留历史准备阶段的阻断记录。

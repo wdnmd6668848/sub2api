@@ -2,7 +2,7 @@
 
 更新时间：2026-10-19
 
-当前升级目标：官方 `v0.2.17`，最终提交 `060d0160417782cd962a0c7f460f6cd4565d4916`。升级包含迁移 `242`-`245`，因此数据库备份和 schema 兼容核验是生产切换前的硬门禁。
+当前已部署目标：官方 `v0.2.17`，最终提交 `060d0160417782cd962a0c7f460f6cd4565d4916`，运行镜像 `sub2api:v0.2.17-custom-candidate`。升级包含迁移 `242`-`245`，本次已在备份后完成并验收；证据见 `UPGRADE_RECORD_20261020.md`。
 
 ## 1. 生产拓扑
 
@@ -86,13 +86,16 @@ sudo bash scripts/sub2api/preflight-upgrade.sh
 
 预检只读，不修改服务器。
 
+候选容器验证必须使用唯一 `container_name` 且不发布端口。禁止用 `docker compose down` 清理候选，因为同名服务可能连带删除生产 `sub2api` 容器。
+
 ## 8. 部署后验收
 
 ```bash
-sudo bash scripts/sub2api/verify-upgrade.sh \
-  <TAG>-custom \
-  https://43.128.2.235.sslip.io \
-  /opt/sub2api-build-<TAG>/backend/internal/web/dist
+ROLLBACK_IMAGE=sub2api:rollback-before-<TAG>-<date> \
+  sudo -E bash scripts/sub2api/verify-upgrade.sh \
+    <TAG>-custom \
+    https://43.128.2.235.sslip.io \
+    docker:sub2api:<TAG>-custom
 ```
 
-验收脚本任何一项失败都返回非零退出码。
+镜像模式会核对运行镜像 ID、二进制 SHA-256 和定制标记；目录模式还会核对入口静态资源 hash。验收脚本任何一项失败都返回非零退出码。

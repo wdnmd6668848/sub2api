@@ -2,7 +2,7 @@
 
 更新时间：2026-10-19
 
-当前规划目标：官方稳定版 `v0.2.17`，tag 对象 `6d6c4e7`，最终提交 `060d0160417782cd962a0c7f460f6cd4565d4916`。不可变版本身份与证据边界见 [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md)；版本影响见 [CUSTOMIZATION_AUDIT_20261019.md](CUSTOMIZATION_AUDIT_20261019.md)；候选目录操作与文件冲突矩阵见 [CANDIDATE_REPLAY_RUNBOOK.md](CANDIDATE_REPLAY_RUNBOOK.md)；当前逐项重放表见 [REPLAY_LEDGER_v0.2.17.md](REPLAY_LEDGER_v0.2.17.md)。
+当前已部署版本：官方稳定版 `v0.2.17` 的定制镜像 `v0.2.17-custom`，tag 对象 `6d6c4e7`，最终提交 `060d0160417782cd962a0c7f460f6cd4565d4916`。本次上线证据见 [UPGRADE_RECORD_20261020.md](UPGRADE_RECORD_20261020.md)。不可变版本身份与证据边界见 [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md)；版本影响见 [CUSTOMIZATION_AUDIT_20261019.md](CUSTOMIZATION_AUDIT_20261019.md)；候选目录操作与文件冲突矩阵见 [CANDIDATE_REPLAY_RUNBOOK.md](CANDIDATE_REPLAY_RUNBOOK.md)；当前逐项重放表见 [REPLAY_LEDGER_v0.2.17.md](REPLAY_LEDGER_v0.2.17.md)。
 
 这份手册给完全不了解本站的 AI 或维护者使用。目标只有一个：升级官方 Sub2API 时，保留本站定制，同时不让数据库、闲鱼服务或用户流量受损。
 
@@ -27,6 +27,7 @@
 - 禁止默认追 `origin/main`；先确认官方最新稳定 tag。
 - 禁止在未备份数据库前启动会执行迁移的新容器。
 - 禁止用 `docker compose up -d` 在全项目范围重建；只针对 `sub2api` 服务。
+- 禁止用 `docker compose down` 验证隔离候选；Compose 项目名或服务名重叠时，它可能删除生产 `sub2api` 容器。
 - 禁止把“容器 healthy”或“登录页 200”当成升级完成的唯一证据。
 
 ## 3. 每阶段门禁
@@ -155,6 +156,13 @@ docker run --rm sub2api:<TAG>-custom /app/sub2api -version
 docker image inspect sub2api:<TAG>-custom --format '{{.Id}}'
 ```
 
+若需要启动候选做隔离验证，必须同时满足：
+
+- 使用唯一 `container_name`，例如 `sub2api-candidate-<TAG>-<nonce>`。
+- 不配置任何 `ports`，通过容器网络或临时文件验证。
+- 不运行 `docker compose down`；清理只能执行 `docker kill <unique-name>` 和 `docker rm -f <unique-name>`。
+- 清理命令不得使用通配符，也不得出现 `sub2api` 这个生产容器名。
+
 候选镜像内嵌前端必须包含这些关键词：
 
 - 生图工作台
@@ -207,10 +215,11 @@ docker ps --filter name=sub2api
 ### Gate 9：硬验收
 
 ```bash
-sudo bash scripts/sub2api/verify-upgrade.sh \
-  <TAG>-custom \
-  https://<域名> \
-  /opt/sub2api-build-<TAG>/backend/internal/web/dist
+ROLLBACK_IMAGE=sub2api:rollback-before-<TAG>-<date> \
+  sudo -E bash scripts/sub2api/verify-upgrade.sh \
+    <TAG>-custom \
+    https://<域名> \
+    docker:sub2api:<TAG>-custom
 ```
 
 验收必须同时满足：
@@ -219,10 +228,11 @@ sudo bash scripts/sub2api/verify-upgrade.sh \
 - 候选源码审计、服务器基线采集、迁移日志与数据库备份证据均已保存。
 - `sub2api` 容器 healthy。
 - `/`、`/image-studio`、`/video-studio`、`/image-canvas` 返回 200。
-- 新入口资源 hash 与候选 `dist` 一致。
-- 公网资源中可以搜到四个工作台及关键定制文本。
+- 运行镜像 ID 与候选镜像 ID 一致，且 `/app/sub2api` 的 SHA-256 一致。
+- 候选二进制中可以搜到工作台、画布、模板、视频保留和生图模型优先顺序等关键定制标记。
+- 若使用目录模式，新入口资源 hash 与候选 `dist` 一致，公网资源中可以搜到关键定制文本。
 - CSP 包含 `media-src 'self' blob: data: https:`。
-- PostgreSQL、Redis 未重建或未丢失。
+- PostgreSQL、Redis、Caddy 未重建或未丢失。
 - 闲鱼容器仍为原状态且 healthy。
 - 回滚镜像仍存在。
 

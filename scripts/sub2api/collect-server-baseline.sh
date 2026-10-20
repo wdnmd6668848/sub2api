@@ -68,7 +68,7 @@ db_user="$(docker exec "$DB_CONTAINER" printenv POSTGRES_USER 2>/dev/null || tru
 db_name="$(docker exec "$DB_CONTAINER" printenv POSTGRES_DB 2>/dev/null || true)"
 if [[ -n "$db_user" && -n "$db_name" ]]; then
   docker exec "$DB_CONTAINER" psql -U "$db_user" -d "$db_name" -Atc "select table_schema || '.' || table_name from information_schema.tables where table_name like '%migrat%' order by 1;" 2>/dev/null || true
-  docker exec "$DB_CONTAINER" psql -U "$db_user" -d "$db_name" -Atc "select version from schema_migrations order by version desc limit 8;" 2>/dev/null || true
+  docker exec "$DB_CONTAINER" psql -U "$db_user" -d "$db_name" -Atc "select filename from schema_migrations order by applied_at desc limit 8;" 2>/dev/null || true
 fi
 du -sh "$COMPOSE_DIR/data" "$COMPOSE_DIR/postgres_data" "$COMPOSE_DIR/redis_data" 2>/dev/null || true
 find "$COMPOSE_DIR/data" -maxdepth 2 -type d -print 2>/dev/null | sort | head -40 || true
